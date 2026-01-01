@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>新闻神评论 Agent</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero-stage">
+        <div class="hero-copy">
+          <p class="eyebrow">AI + SKILLS WORKFLOW</p>
+          <h1>新闻神评论 Agent</h1>
+          <p class="hero-text">
+            看懂新闻和配图，学习 Reddit 高互动评论套路，再原创出能带动回复的神评论。
+          </p>
+          <div class="hero-actions">
+            <button id="analyze" class="primary-button">开始分析并生成神评论</button>
+            <button id="loadSample" class="secondary-button">载入示例新闻</button>
+          </div>
+          <div id="status" class="status-line"></div>
+        </div>
+
+        <div class="hero-orbit" aria-hidden="true">
+          <div class="orbit-panel orbit-panel-top">
+            <span>Hook Detection</span>
+            <strong>争议 / 反差 / 笑点</strong>
+          </div>
+          <div class="orbit-panel orbit-panel-mid">
+            <span>Pattern Mining</span>
+            <strong>Reddit 高互动套路学习</strong>
+          </div>
+          <div class="orbit-panel orbit-panel-low">
+            <span>Comment Forge</span>
+            <strong>原创评论 + Meme Prompt</strong>
+          </div>
+          <div class="orbit-ring orbit-ring-a"></div>
+          <div class="orbit-ring orbit-ring-b"></div>
+          <div class="signal signal-a"></div>
+          <div class="signal signal-b"></div>
+        </div>
+      </section>
+
+      <section class="composer">
+        <div class="composer-grid">
+          <label class="field field-url">
+            <span>新闻链接</span>
+            <input id="url" placeholder="https://..." />
+          </label>
+
+          <label class="field field-title">
+            <span>标题</span>
+            <input id="title" placeholder="可留空，Agent 会尽量从链接抓取" />
+          </label>
+
+          <label class="field field-text">
+            <span>正文</span>
+            <textarea id="text" rows="9" placeholder="粘贴新闻正文，或只填链接"></textarea>
+          </label>
+
+          <label class="field field-images">
+            <span>图片 URL（逗号分隔，可留空）</span>
+            <input id="imageUrls" placeholder="https://.../cover.png, https://.../chart.jpg" />
+          </label>
+
+          <label class="field field-toggle toggle-field">
+            <span>图片生成</span>
+            <div class="toggle-row">
+              <input id="generateImages" type="checkbox" />
+              <div>
+                <strong>本次任务生成配图</strong>
+                <p>关闭可节省图片模型成本，只输出 meme prompt。</p>
+              </div>
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <aside class="insight-column">
+          <div class="section-kicker">帖子理解</div>
+          <div id="understanding" class="placeholder">结果会显示在这里。</div>
+        </aside>
+
+        <section class="result-column">
+          <div class="result-row">
+            <div class="result-block">
+              <div class="section-kicker">Reddit 学习样本</div>
+              <div id="references" class="placeholder">Agent 会抓取相关高互动评论。</div>
+            </div>
+          </div>
+
+          <div class="result-row result-row-wide">
+            <div class="section-head">
+              <div>
+                <div class="section-kicker">原创评论候选</div>
+                <h2>可直接发的评论草稿</h2>
+              </div>
+              <p>每条都支持直接发送到 mock/webhook。</p>
+            </div>
+            <div id="comments" class="comment-stream placeholder">还没有生成评论。</div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+  </html>

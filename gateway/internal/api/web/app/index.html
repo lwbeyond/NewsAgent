@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>新闻神评论 Agent</title>
+    <link rel="stylesheet" href="/app/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <nav>
+          <a href="#composer">提交任务</a>
+          <a href="/ops/">运维后台</a>
+        </nav>
+      </header>
+
+      <main class="app-shell">
+        <section class="hero-panel">
+          <div class="hero-copy">
+            <p class="eyebrow">AI + SKILLS WORKFLOW</p>
+            <h1>新闻神评论 Agent</h1>
+            <p>
+              看懂新闻和配图，学习 Reddit 高互动评论套路，再原创出能带动回复的神评论。
+            </p>
+            <div class="hero-actions">
+              <a class="primary hero-link" href="#composer">开始分析并生成神评论</a>
+              <button id="hero-load-sample" type="button" class="secondary hero-link">载入示例新闻</button>
+            </div>
+          </div>
+          <div class="hero-notes" aria-label="Agent 工作流">
+            <div class="orbit-ring orbit-ring-a"></div>
+            <div class="orbit-ring orbit-ring-b"></div>
+            <div class="signal signal-a"></div>
+            <div class="signal signal-b"></div>
+            <article class="orbit-panel orbit-panel-top">
+              <span>Hook Detection</span>
+              <strong>争议 / 反差 / 笑点</strong>
+            </article>
+            <article class="orbit-panel orbit-panel-mid">
+              <span>Pattern Mining</span>
+              <strong>Reddit 高互动套路学习</strong>
+            </article>
+            <article class="orbit-panel orbit-panel-low">
+              <span>Comment Forge</span>
+              <strong>原创评论 + Meme Prompt</strong>
+            </article>
+          </div>
+        </section>
+
+        <section id="composer" class="composer-panel">
+          <div class="section-head">
+            <p class="eyebrow">Input</p>
+            <h2>新闻输入</h2>
+            <p>首屏只保留必要输入。高级模式和任务开关都收在下方，避免打断主视线。</p>
+          </div>
+
+          <form id="job-form" class="form-grid">
+            <label class="span-2">
+              <span>新闻链接</span>
+              <input id="url" placeholder="https://..." />
+            </label>
+            <div class="actions span-2">
+              <button type="button" id="preview-url" class="secondary">抓取链接并填入正文</button>
+              <button type="button" id="load-sample" class="secondary">载入示例</button>
+            </div>
+            <label>
+              <span>标题</span>
+              <input id="title" placeholder="可留空，Worker 会尽量从正文或链接补足" />
+            </label>
+            <label class="span-2">
+              <span>正文</span>
+              <textarea id="text" rows="8" placeholder="粘贴新闻正文，或只填链接"></textarea>
+            </label>
+            <label class="span-2">
+              <span>图片 URL</span>
+              <input id="image-urls" placeholder="https://.../cover.png, https://.../chart.jpg" />
+            </label>
+
+            <details class="advanced-controls span-2">
+              <summary>高级模式与任务开关</summary>
+              <div class="advanced-grid">
+                <label class="mode-control">
+                  <span>Agent 模式</span>
+                  <select id="agent-mode">
+                    <option value="mock">本地 mock，不调 LLM</option>
+                    <option value="single_llm">只让评论 Agent 调 LLM</option>
+                    <option value="full_llm">三个 Agent 都尝试调 LLM</option>
+                  </select>
+                </label>
+                <div class="toggle-grid" aria-label="任务开关">
+                  <label class="check">
+                    <input id="enable-rag" type="checkbox" checked />
+                    <span>本地样本</span>
+                  </label>
+                  <label class="check">
+                    <input id="enable-reddit" type="checkbox" checked />
+                    <span>Reddit 学习</span>
+                  </label>
+                  <label class="check">
+                    <input id="enable-cache" type="checkbox" checked />
+                    <span>语义缓存</span>
+                  </label>
+                  <label class="check">
+                    <input id="generate-images" type="checkbox" />
+                    <span>图片生成</span>
+                  </label>
+                </div>
+              </div>
+            </details>
+
+            <div class="actions span-2">
+              <button type="submit" class="primary">开始分析并生成评论</button>
+            </div>
+            <div id="runtime-note" class="runtime-note span-2"></div>
+            <p id="status-line" class="status-line span-2"></p>
+          </form>
+        </section>
+
+        <section class="summary-panel">
+          <div class="summary-head">
+            <div>
+              <p class="eyebrow">Task Summary</p>
+              <h2 id="run-title">等待任务</h2>
+            </div>
+            <span id="job-pill" class="pill muted">idle</span>
+          </div>
+
+          <ol class="progress" aria-label="任务进度">
+            <li data-step="queued">入队</li>
+            <li data-step="running">认领/抓取</li>
+            <li data-step="understanding">理解</li>
+            <li data-step="retrieving">RAG</li>
+            <li data-step="reddit_searching">Reddit</li>
+            <li data-step="generating">生成</li>
+            <li data-step="completed">完成</li>
+          </ol>
+
+          <div id="async-summary" class="summary-grid"></div>
+        </section>
+
+        <section id="results" class="results-panel">
+          <div class="section-head">
+            <p class="eyebrow">Output</p>
+            <h2>生成结果</h2>
+            <p>四种评论首屏平权展示。样本、诊断和执行细节都收在下方折叠区。</p>
+          </div>
+          <div id="result" class="result empty">提交任务后，结果会显示在这里。</div>
+        </section>
+
+        <section class="details-panel">
+          <details class="detail-fold" open>
+            <summary>异步执行时间线</summary>
+            <div id="async-timeline" class="timeline empty-timeline">提交任务后，这里会按时间线展示 Worker 如何异步推进。</div>
+          </details>
+
+          <details id="diagnostics-fold" class="detail-fold" hidden>
+            <summary>抓取诊断</summary>
+            <div id="diagnostics" class="diagnostics" hidden></div>
+          </details>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/app/app.js"></script>
+  </body>
+</html>

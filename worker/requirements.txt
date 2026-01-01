@@ -1,0 +1,8 @@
+# Default worker runtime dependencies
+#
+# Phase 3 runs with Python standard library only.
+# Keep this file so Windows local setup can consistently use:
+#   python -m pip install -r worker/requirements.txt
+#
+# Optional vector-store dependency lives in:
+#   worker/requirements-optional.txt

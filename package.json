@@ -1,0 +1,12 @@
+{
+  "name": "news-god-commentary-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/start.js",
+    "legacy": "node scripts/start-legacy-node-demo.js",
+    "load-test": "node scripts/load-test.js",
+    "test": "node --test --test-isolation=none"
+  }
+}

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>新闻神评论 Agent 运维后台</title>
+    <link rel="stylesheet" href="/ops/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Operations Console</p>
+          <h1>新闻神评论 Agent 运维后台</h1>
+        </div>
+        <nav>
+          <a href="/app/">用户前台</a>
+          <button id="refresh" type="button">刷新</button>
+        </nav>
+      </header>
+
+      <main class="ops-shell">
+        <section class="metrics status-overview">
+          <article class="metric">
+            <span>Gateway</span>
+            <strong id="gateway-status">checking</strong>
+          </article>
+          <article class="metric">
+            <span>Redis</span>
+            <strong id="redis-status">checking</strong>
+          </article>
+          <article class="metric">
+            <span>Worker Group</span>
+            <strong id="worker-status">checking</strong>
+          </article>
+          <article class="metric">
+            <span>Dead Letter</span>
+            <strong id="dead-letter">0</strong>
+          </article>
+          <article class="metric">
+            <span>Worker Heartbeat</span>
+            <strong id="worker-heartbeat">unknown</strong>
+          </article>
+        </section>
+
+        <section class="console-layout">
+          <aside class="jobs-column">
+            <section class="panel jobs-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Queue</p>
+                  <h2>最近任务</h2>
+                </div>
+                <div class="panel-actions">
+                  <button id="clear-recent" type="button" class="secondary">清空列表</button>
+                  <button id="clear-semantic" type="button" class="secondary">清空语义缓存</button>
+                  <span id="job-count" class="pill">0</span>
+                </div>
+              </div>
+              <div id="job-list" class="job-list"></div>
+            </section>
+
+            <section class="panel activity-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Recent Activity</p>
+                  <h2>最近异步活动</h2>
+                </div>
+              </div>
+              <div id="recent-activity" class="activity-feed"></div>
+            </section>
+          </aside>
+
+          <section class="detail-column">
+            <section class="panel detail-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Inspect</p>
+                  <h2>任务详情</h2>
+                </div>
+                <div class="panel-actions">
+                  <button id="requeue-job" type="button" class="secondary" disabled>重新入队</button>
+                  <span id="detail-status" class="pill muted">idle</span>
+                </div>
+              </div>
+              <div id="detail" class="empty">选择一个任务查看状态、输出和事件。</div>
+            </section>
+
+            <section class="panel timeline-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Timeline</p>
+                  <h2>异步时间线</h2>
+                </div>
+              </div>
+              <div id="detail-timeline" class="timeline empty-timeline">选择任务后，这里会按事件时间线展示异步推进。</div>
+            </section>
+          </section>
+        </section>
+
+        <section class="secondary-controls">
+          <section class="panel config-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Runtime</p>
+                <h2>运行配置</h2>
+              </div>
+            </div>
+            <div id="config-grid" class="kv-grid"></div>
+          </section>
+
+          <section class="panel runtime-editor-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Live Overrides</p>
+                <h2>实时运行覆盖</h2>
+              </div>
+              <span class="pill muted">Redis Runtime</span>
+            </div>
+            <form id="runtime-form" class="runtime-form">
+              <label>
+                <span>LLM 后端</span>
+                <select name="llm_backend">
+                  <option value="mock">mock</option>
+                  <option value="siliconflow">siliconflow</option>
+                  <option value="openai_compatible">openai_compatible</option>
+                </select>
+              </label>
+              <label>
+                <span>模型 Model</span>
+                <input name="llm_model" placeholder="Pro/zai-org/GLM-4.7" />
+              </label>
+              <label>
+                <span>每任务 API 预算</span>
+                <input name="llm_real_call_budget" type="number" min="0" step="1" />
+              </label>
+              <label>
+                <span>超时 Timeout ms</span>
+                <input name="llm_timeout_ms" type="number" min="1000" step="1000" />
+              </label>
+              <label>
+                <span>输出 Tokens</span>
+                <input name="llm_max_tokens" type="number" min="32" step="32" />
+              </label>
+              <label>
+                <span>温度 Temperature</span>
+                <input name="llm_temperature" type="number" min="0" step="0.1" />
+              </label>
+              <label>
+                <span>Reddit 搜索</span>
+                <select name="reddit_search_enabled">
+                  <option value="true">true</option>
+                  <option value="false">false</option>
+                </select>
+              </label>
+              <label>
+                <span>RAG 最低分</span>
+                <input name="rag_min_score" type="number" min="0" step="0.01" />
+              </label>
+              <label>
+                <span>语义缓存阈值</span>
+                <input name="semantic_cache_threshold" type="number" min="0" step="0.01" />
+              </label>
+              <label>
+                <span>图片后端</span>
+                <select name="image_backend">
+                  <option value="prompt_only">prompt_only</option>
+                  <option value="mock">mock</option>
+                  <option value="siliconflow">siliconflow</option>
+                  <option value="openai_compatible">openai_compatible</option>
+                </select>
+              </label>
+              <label>
+                <span>图片预算</span>
+                <input name="image_real_call_budget" type="number" min="0" step="1" />
+              </label>
+              <div class="runtime-actions">
+                <button type="submit">保存覆盖</button>
+                <button id="reset-runtime" type="button" class="secondary">恢复 .env 默认</button>
+              </div>
+              <p id="runtime-status" class="muted span-all"></p>
+            </form>
+          </section>
+
+          <section class="panel eval-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Evaluation</p>
+                <h2>最近任务评测</h2>
+              </div>
+            </div>
+            <div id="evaluation-grid" class="kv-grid"></div>
+          </section>
+
+          <section class="panel events-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Events</p>
+                <h2>SSE 事件流</h2>
+              </div>
+            </div>
+            <div id="event-feed" class="event-feed"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <template id="job-template">
+      <button type="button" class="job-row">
+        <strong></strong>
+        <span></span>
+        <em></em>
+      </button>
+    </template>
+
+    <script type="module" src="/ops/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+interface:
+  display_name: "News God Commentary"
+  short_description: "Analyze news and draft sharp viral comments."
+  default_prompt: "Use $news-god-commentary to analyze a news post, learn from Reddit-style references, and draft original high-engagement comments."
+
+policy:
+  allow_implicit_invocation: true

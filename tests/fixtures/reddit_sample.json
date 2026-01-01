@@ -1,0 +1,32 @@
+{
+  "posts": [
+    {
+      "id": "demo1",
+      "title": "AI valuation is getting wild",
+      "subreddit": "technology",
+      "permalink": "/r/technology/comments/demo1/ai_valuation/",
+      "comments": [
+        {
+          "id": "c1",
+          "author": "human_user",
+          "body": "Is this actually about productivity, or just another valuation story?",
+          "score": 42,
+          "permalink": "/r/technology/comments/demo1/ai_valuation/c1/"
+        },
+        {
+          "id": "c2",
+          "author": "market_watcher",
+          "body": "This is basically a subsidy with better branding.",
+          "score": 31,
+          "permalink": "/r/technology/comments/demo1/ai_valuation/c2/"
+        },
+        {
+          "id": "c3",
+          "author": "AutoModerator",
+          "body": "This comment was removed by a moderator.",
+          "score": 100
+        }
+      ]
+    }
+  ]
+}
