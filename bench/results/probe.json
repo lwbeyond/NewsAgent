@@ -1,0 +1,38 @@
+{
+  "kind": "probe",
+  "not_a_reported_result": true,
+  "sequence_ok": true,
+  "message_id": "1795611465801-0",
+  "summary": {
+    "ok": true,
+    "error": "",
+    "concurrency": 1,
+    "messages": 1000,
+    "run_index": 1,
+    "run_id": "67c00040",
+    "elapsed_s": 44.1144133,
+    "count": 1000,
+    "xlen": 1000,
+    "retries": 0,
+    "msgs_per_s": 22.668328221878447,
+    "p50_ms": 41.662100004032254,
+    "p99_ms": 105.79380000126548,
+    "producer_errors": []
+  },
+  "latency_samples": 1000,
+  "interference": false,
+  "interference_reasons": [],
+  "during": {
+    "samples": 9,
+    "cpu_median": 14.299786570349696,
+    "cpu_max": 16.544655929721817,
+    "load1_median": 1.25,
+    "load1_max": 1.43,
+    "loadavg_source": "wsl:/proc/loadavg",
+    "container_max": {
+      "newsagent-bench-redis": 3.79,
+      "newsagent-tests-redis": 0.38,
+      "webserver-mysql": 0.47
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "samples": 5,
+  "cpu_median": 0.24993751562109473,
+  "cpu_max": 0.7509386733416771,
+  "load1_median": 0.25,
+  "load1_max": 0.27,
+  "loadavg_source": "/proc/loadavg",
+  "container_max": {},
+  "raw_samples": [
+    {
+      "t_unix": 1795618621.6480062,
+      "cpu_percent": 0.075,
+      "loadavg": {
+        "1": 0.27,
+        "5": 0.2,
+        "15": 0.17,
+        "raw": "0.27 0.20 0.17 1/630 6",
+        "source": "/proc/loadavg"
+      },
+      "containers": []
+    },
+    {
+      "t_unix": 1795618623.6494153,
+      "cpu_percent": 0.4991265285749938,
+      "loadavg": {
+        "1": 0.25,
+        "5": 0.2,
+        "15": 0.17,
+        "raw": "0.25 0.20 0.17 1/634 7",
+        "source": "/proc/loadavg"
+      },
+      "containers": []
+    },
+    {
+      "t_unix": 1795618625.6508486,
+      "cpu_percent": 0.12496875781054737,
+      "loadavg": {
+        "1": 0.25,
+        "5": 0.2,
+        "15": 0.17,
+        "raw": "0.25 0.20 0.17 1/630 8",
+        "source": "/proc/loadavg"
+      },
+      "containers": []
+    },
+    {
+      "t_unix": 1795618627.6518853,
+      "cpu_percent": 0.7509386733416771,
+      "loadavg": {
+        "1": 0.25,
+        "5": 0.2,
+        "15": 0.17,
+        "raw": "0.25 0.20 0.17 1/634 9",
+        "source": "/proc/loadavg"
+      },
+      "containers": []
+    },
+    {
+      "t_unix": 1795618629.6532912,
+      "cpu_percent": 0.24993751562109473,
+      "loadavg": {
+        "1": 0.23,
+        "5": 0.19,
+        "15": 0.17,
+        "raw": "0.23 0.19 0.17 1/634 10",
+        "source": "/proc/loadavg"
+      },
+      "containers": []
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "section": "enqueue",
+  "tag": "aof-yes-c8-r1",
+  "appendonly": "yes",
+  "accepted": false,
+  "not_a_reported_result": true,
+  "abandoned": true,
+  "reason": "per-command TCP from Windows to the published Docker port filled TIME_WAIT and the run was still unfinished after more than 16 minutes; the process was killed and this method was withdrawn. Not a measured result.",
+  "observed": {
+    "lock_acquired": "2026-11-25T21:10:31.0382381+08:00",
+    "lock_released": "2026-11-25T21:28:23.9683118+08:00",
+    "wrapper_duration_s": 1223.44,
+    "python_exit_code": -1,
+    "stderr_progress": [
+      "enqueue progress 1000/2500 retries=1480",
+      "enqueue progress 2000/2500 retries=3452"
+    ],
+    "xlen_after_death": 19657,
+    "dbsize_after_death": 39331,
+    "aof_enabled": 1,
+    "aof_current_size_after_death": 21616180,
+    "rdb_bgsave_in_progress": 0,
+    "python_traceback": false,
+    "windows_error_reporting": false,
+    "tcpip_event_4227_at": "2026-11-25T21:14:18"
+  }
+}

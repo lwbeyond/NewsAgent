@@ -88,6 +88,8 @@ def set_status(redis: Any, job_id: str, status: str, extra: dict[str, str] | Non
     }
     if extra:
         fields.update(extra)
+    # The status argument is the stored status. extra must not replace it.
+    fields["status"] = status
     _hset(redis, f"job:{job_id}", fields)
 
     event_fields = {
@@ -98,6 +100,10 @@ def set_status(redis: Any, job_id: str, status: str, extra: dict[str, str] | Non
     }
     if extra:
         event_fields.update(extra)
+    event_fields["job_id"] = job_id
+    event_fields["status"] = status
+    event_fields["source"] = "worker"
+    event_fields["timestamp"] = timestamp
     _xadd(redis, f"job:{job_id}:events", event_fields)
 
     print(json.dumps({"job_id": job_id, "stage": status}, ensure_ascii=False))
@@ -125,9 +131,10 @@ def emit_agent_event(
 
 
 def update_worker_runtime(redis: Any, cfg: Config, retrieval_backend: str) -> None:
+    runtime_key = f"worker:runtime:{cfg.consumer_name}"
     _hset(
         redis,
-        "worker:runtime",
+        runtime_key,
         {
             "updated_at": utc_now(),
             "consumer": cfg.consumer_name,
@@ -150,4 +157,4 @@ def update_worker_runtime(redis: Any, cfg: Config, retrieval_backend: str) -> No
             "mock_stage_sleep_ms": str(cfg.mock_stage_sleep_ms),
         },
     )
-    _expire(redis, "worker:runtime", 300)
+    _expire(redis, runtime_key, 300)

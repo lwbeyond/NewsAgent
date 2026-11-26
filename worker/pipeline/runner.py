@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import threading
 import time
 from typing import Any
 
@@ -45,7 +46,16 @@ try:
         set_status,
     )
     from worker.pipeline.context import truncate_text
-    from worker.queue.redis_stream import RedisClient, acquire_job_lease, hgetall, release_job_lease, xack
+    from worker.queue.redis_stream import (
+        RedisClient,
+        RedisConnectionError,
+        acquire_job_lease,
+        hgetall,
+        job_lease_key,
+        release_job_lease,
+        renew_job_lease,
+        xack,
+    )
     from worker.retrieval.local_rag import (
         ChromaRetriever,
         InMemoryRetriever,
@@ -102,7 +112,16 @@ except ModuleNotFoundError:
         set_status,
     )
     from pipeline.context import truncate_text
-    from queue.redis_stream import RedisClient, acquire_job_lease, hgetall, release_job_lease, xack
+    from queue.redis_stream import (
+        RedisClient,
+        RedisConnectionError,
+        acquire_job_lease,
+        hgetall,
+        job_lease_key,
+        release_job_lease,
+        renew_job_lease,
+        xack,
+    )
     from retrieval.local_rag import (
         ChromaRetriever,
         InMemoryRetriever,
@@ -213,6 +232,239 @@ def build_job_lease_token(cfg: Config, message: StreamMessage) -> str:
     return f"{cfg.consumer_name}:{message.message_id}:{time.time_ns()}"
 
 
+_TERMINAL_STATUSES = {STATUS_COMPLETED, "failed", "dead_lettered"}
+_lease_local = threading.local()
+
+
+class _LeaseLost(Exception):
+    """The caller no longer holds the job lease and must not write or ack."""
+
+
+def _log_json(payload: dict[str, Any]) -> None:
+    print(json.dumps(payload, ensure_ascii=False, default=str))
+
+
+def _is_terminal_status(status: object) -> bool:
+    if not isinstance(status, str):
+        return False
+    return status.strip().lower() in _TERMINAL_STATUSES
+
+
+def _plausible_job_id(message: StreamMessage) -> str | None:
+    if "job_id" not in message.fields:
+        return None
+    job_id = message.fields.get("job_id")
+    if job_id is None:
+        return None
+    text = str(job_id)
+    if not text.strip():
+        return None
+    return text
+
+
+def _lease_holder() -> dict[str, Any] | None:
+    holder = getattr(_lease_local, "holder", None)
+    if isinstance(holder, dict):
+        return holder
+    return None
+
+
+def _mark_lease_lost(cfg: Config, job_id: str, message: StreamMessage, reason: str) -> None:
+    holder = _lease_holder()
+    if holder is not None:
+        if holder.get("lost"):
+            return
+        holder["lost"] = True
+    _log_json(
+        {
+            "event": "job_lease_lost",
+            "job_id": job_id,
+            "consumer": cfg.consumer_name,
+            "message_id": message.message_id,
+            "source": message.source,
+            "reason": reason,
+        }
+    )
+
+
+def _lease_token_matches(redis: RedisClient, job_id: str, token: str) -> bool:
+    """True only when the lease key still holds this token. EVAL so fakes that
+    answer EVAL keep working, and a hash at the key is not our lease."""
+    script = "if redis.call('GET', KEYS[1]) == ARGV[1] then return 1 else return 0 end"
+    try:
+        result = redis.command("EVAL", script, "1", job_lease_key(job_id), token)
+    except RedisConnectionError:
+        raise
+    except Exception as exc:
+        if "WRONGTYPE" in str(exc):
+            return False
+        raise
+    return int(result or 0) == 1
+
+
+def _read_lease_token(redis: RedisClient, job_id: str) -> str | None:
+    script = "return redis.call('GET', KEYS[1])"
+    try:
+        current = redis.command("EVAL", script, "1", job_lease_key(job_id))
+    except RedisConnectionError:
+        raise
+    except Exception as exc:
+        if "WRONGTYPE" in str(exc):
+            return None
+        raise
+    if isinstance(current, str):
+        return current
+    return None
+
+
+def _abort_if_lease_lost(redis: RedisClient, cfg: Config, job_id: str, message: StreamMessage) -> bool:
+    holder = _lease_holder()
+    if holder is None:
+        return False
+    if holder.get("lost"):
+        return True
+    token = str(holder.get("token") or "")
+    if _lease_token_matches(redis, job_id, token):
+        return False
+    _mark_lease_lost(cfg, job_id, message, "token_mismatch")
+    return True
+
+
+def _steal_own_lease(redis: RedisClient, cfg: Config, job_id: str, observed: str, token: str) -> bool:
+    """A restarted consumer reclaims its own message: swap the dead token for ours."""
+    script = (
+        "if redis.call('GET', KEYS[1]) == ARGV[1] then "
+        "redis.call('SET', KEYS[1], ARGV[2], 'PX', ARGV[3]) "
+        "return 1 else return 0 end"
+    )
+    result = redis.command(
+        "EVAL",
+        script,
+        "1",
+        job_lease_key(job_id),
+        observed,
+        token,
+        str(cfg.job_lease_ttl_ms),
+    )
+    return int(result or 0) == 1
+
+
+def _is_requeue_xadd_error(exc: BaseException) -> bool:
+    text = str(exc).lower()
+    return (
+        "id specified in xadd" in text
+        or "target stream top item" in text
+        or "exhausted" in text
+    )
+
+
+def _stream_entry_already_acked(redis: RedisClient, cfg: Config, message_id: str) -> bool:
+    """True when this id is still in the stream and already gone from the PEL.
+
+    A second worker can still hold the object from an earlier reclaim. Running
+    the pipeline again records a second terminal pass for an entry that was
+    already acknowledged. Unknown or synthetic ids are not treated as acked.
+    """
+    try:
+        pending = redis.command(
+            "XPENDING",
+            cfg.stream_key,
+            cfg.group_name,
+            message_id,
+            message_id,
+            "1",
+        )
+        if pending:
+            return False
+        spanned = redis.command("XRANGE", cfg.stream_key, message_id, message_id)
+    except RedisConnectionError:
+        raise
+    except Exception:
+        return False
+    return bool(spanned)
+
+
+def _reject_missing_job_id(redis: RedisClient, cfg: Config, message: StreamMessage) -> None:
+    """Ack a poison entry. Do not take a lease or create any job:* key."""
+    _log_json(
+        {
+            "event": "job_poison_message",
+            "reason": "missing_job_id",
+            "message_id": message.message_id,
+            "fields": message.fields,
+            "consumer": cfg.consumer_name,
+            "source": message.source,
+        }
+    )
+    try:
+        xack(redis, cfg, message.message_id)
+    except RedisConnectionError:
+        raise
+    except Exception as exc:
+        _log_json(
+            {
+                "event": "job_poison_ack_failed",
+                "reason": "missing_job_id",
+                "message_id": message.message_id,
+                "consumer": cfg.consumer_name,
+                "error": str(exc),
+            }
+        )
+
+
+def _renew_lease_until_stopped(
+    cfg: Config,
+    job_id: str,
+    token: str,
+    stop: threading.Event,
+    holder: dict[str, Any],
+    message: StreamMessage,
+) -> None:
+    """Daemon heartbeat. One Redis connection, stopped before process_job returns."""
+    interval = cfg.job_lease_ttl_ms / 3000.0
+    if interval <= 0:
+        interval = 0.05
+    client = RedisClient(cfg.redis_addr, timeout=2.0)
+    while not stop.is_set():
+        if stop.wait(interval):
+            return
+        if stop.is_set() or holder.get("lost"):
+            return
+        try:
+            renewed = renew_job_lease(client, cfg, job_id, token)
+        except Exception as exc:
+            if stop.is_set() or holder.get("lost"):
+                return
+            holder["lost"] = True
+            _log_json(
+                {
+                    "event": "job_lease_lost",
+                    "job_id": job_id,
+                    "consumer": cfg.consumer_name,
+                    "message_id": message.message_id,
+                    "source": message.source,
+                    "reason": f"renew_failed: {exc}",
+                }
+            )
+            return
+        if renewed:
+            continue
+        if stop.is_set() or holder.get("lost"):
+            return
+        holder["lost"] = True
+        _log_json(
+            {
+                "event": "job_lease_lost",
+                "job_id": job_id,
+                "consumer": cfg.consumer_name,
+                "message_id": message.message_id,
+                "source": message.source,
+                "reason": "renew_rejected",
+            }
+        )
+        return
+
+
 def process_job(
     redis: RedisClient,
     cfg: Config,
@@ -220,40 +472,61 @@ def process_job(
     retrieval_backend: str,
     message: StreamMessage,
 ) -> None:
-    job_id = message.fields["job_id"]
+    job_id = _plausible_job_id(message)
+    if job_id is None:
+        _reject_missing_job_id(redis, cfg, message)
+        return
+
     lease_token = build_job_lease_token(cfg, message)
     if not acquire_job_lease(redis, cfg, job_id, lease_token):
-        print(
-            json.dumps(
+        # SET NX on a hash returns nil. Reading that hash is WRONGTYPE; that is
+        # not our token, so the caller stays busy and does not ack.
+        current = _read_lease_token(redis, job_id)
+        prefix = f"{cfg.consumer_name}:{message.message_id}:"
+        stole = False
+        if isinstance(current, str) and current.startswith(prefix) and current != lease_token:
+            stole = _steal_own_lease(redis, cfg, job_id, current, lease_token)
+        if not stole:
+            _log_json(
                 {
                     "event": "job_lease_busy",
                     "job_id": job_id,
                     "consumer": cfg.consumer_name,
                     "message_id": message.message_id,
                     "source": message.source,
-                },
-                ensure_ascii=False,
+                }
             )
-        )
-        return
+            return
 
+    holder: dict[str, Any] = {"token": lease_token, "lost": False}
+    _lease_local.holder = holder
+    stop = threading.Event()
+    beater = threading.Thread(
+        target=_renew_lease_until_stopped,
+        args=(cfg, job_id, lease_token, stop, holder, message),
+        name=f"lease-heartbeat-{cfg.consumer_name}",
+        daemon=True,
+    )
+    beater.start()
     try:
+        if _stream_entry_already_acked(redis, cfg, message.message_id):
+            return
         _process_job_locked(redis, cfg, retriever, retrieval_backend, message)
     finally:
+        stop.set()
+        beater.join(timeout=3.0)
         try:
             release_job_lease(redis, job_id, lease_token)
         except Exception as exc:
-            print(
-                json.dumps(
-                    {
-                        "event": "job_lease_release_failed",
-                        "job_id": job_id,
-                        "consumer": cfg.consumer_name,
-                        "error": str(exc),
-                    },
-                    ensure_ascii=False,
-                )
+            _log_json(
+                {
+                    "event": "job_lease_release_failed",
+                    "job_id": job_id,
+                    "consumer": cfg.consumer_name,
+                    "error": str(exc),
+                }
             )
+        _lease_local.holder = None
 
 
 def _process_job_locked(
@@ -264,17 +537,53 @@ def _process_job_locked(
     message: StreamMessage,
 ) -> None:
     job_id = message.fields["job_id"]
+    # The nested set_status shadows the name. Read the module global so a
+    # patch of runner.set_status is the writer, after the lease fence.
+    write_status = globals()["set_status"]
+
+    def set_status(redis: RedisClient, job_id: str, status: str, extra: dict[str, str] | None = None) -> None:
+        if _abort_if_lease_lost(redis, cfg, job_id, message):
+            raise _LeaseLost()
+        write_status(redis, job_id, status, extra)
+
+    def ack_finished() -> None:
+        """XACK a finished job without letting the failure fall into schedule_retry."""
+        try:
+            if _abort_if_lease_lost(redis, cfg, job_id, message):
+                raise _LeaseLost()
+            xack(redis, cfg, message.message_id)
+        except _LeaseLost:
+            raise
+        except RedisConnectionError:
+            raise
+        except Exception as exc:
+            _log_json(
+                {
+                    "event": "job_xack_failed",
+                    "job_id": job_id,
+                    "consumer": cfg.consumer_name,
+                    "message_id": message.message_id,
+                    "error": str(exc),
+                }
+            )
+
     started = time.perf_counter()
     retry_count = parse_int(message.fields.get("retry_count", "0"), default=0)
-    llm_client: Any = build_llm_client(build_llm_config(cfg))
 
     try:
         job = hgetall(redis, f"job:{job_id}")
         if not job:
             raise RuntimeError("job hash not found")
-        if job.get("status") in {STATUS_COMPLETED, "failed", "dead_lettered"}:
-            xack(redis, cfg, message.message_id)
+        # status=running with a live lease never reaches here: acquire skips it.
+        # A running hash whose lease is gone is a crashed owner, so take over and rerun.
+        if _is_terminal_status(job.get("status")):
+            ack_finished()
             return
+        stored_retry = parse_int(job.get("retry_count", "0"), default=0)
+        if str(job.get("status", "")).strip().lower() == "retrying" and stored_retry > retry_count:
+            ack_finished()
+            return
+        llm_client: Any = build_llm_client(build_llm_config(cfg))
         set_status(
             redis,
             job_id,
@@ -319,7 +628,7 @@ def _process_job_locked(
                     "claimed_by": cfg.consumer_name,
                 },
             )
-            xack(redis, cfg, message.message_id)
+            ack_finished()
             return
 
         semantic_cache_hit, semantic_cache_decision = lookup_semantic_cache(
@@ -355,7 +664,7 @@ def _process_job_locked(
                     "claimed_by": cfg.consumer_name,
                 },
             )
-            xack(redis, cfg, message.message_id)
+            ack_finished()
             return
 
         set_status(
@@ -919,28 +1228,60 @@ def _process_job_locked(
         completed_fields["llm_mode"] = llm_mode
 
         set_status(redis, job_id, STATUS_COMPLETED, completed_fields)
-        xack(redis, cfg, message.message_id)
+        ack_finished()
+    except _LeaseLost:
+        return
+    except RedisConnectionError:
+        raise
     except Exception as exc:
+        if _abort_if_lease_lost(redis, cfg, job_id, message):
+            return
         error_message = str(exc)
         next_retry = retry_count + 1
-        if next_retry <= cfg.max_retries:
-            schedule_retry(
-                redis=redis,
-                cfg=cfg,
-                job_id=job_id,
-                job=message.fields,
-                retry_count=next_retry,
-                error_message=error_message,
-                source=message.source,
-            )
-        else:
+        try:
+            current = hgetall(redis, f"job:{job_id}")
+        except RedisConnectionError:
+            raise
+        except Exception:
+            current = {}
+        if _is_terminal_status(current.get("status")):
+            ack_finished()
+            return
+        try:
+            if next_retry <= cfg.max_retries:
+                schedule_retry(
+                    redis=redis,
+                    cfg=cfg,
+                    job_id=job_id,
+                    job=message.fields,
+                    retry_count=next_retry,
+                    error_message=error_message,
+                    source=message.source,
+                )
+            else:
+                move_to_dead_letter(
+                    redis=redis,
+                    cfg=cfg,
+                    job_id=job_id,
+                    retry_count=next_retry,
+                    error_message=error_message,
+                    message_id=message.message_id,
+                    source=message.source,
+                )
+        except RedisConnectionError:
+            raise
+        except Exception as publish_exc:
+            if not _is_requeue_xadd_error(publish_exc):
+                raise
             move_to_dead_letter(
                 redis=redis,
                 cfg=cfg,
                 job_id=job_id,
                 retry_count=next_retry,
-                error_message=error_message,
+                error_message=f"{error_message}; requeue_failed: {publish_exc}",
                 message_id=message.message_id,
                 source=message.source,
             )
+        if _abort_if_lease_lost(redis, cfg, job_id, message):
+            return
         xack(redis, cfg, message.message_id)

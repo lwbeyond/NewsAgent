@@ -1,0 +1,610 @@
+{
+  "section": "pipeline",
+  "tag": "pipeline-aof-yes",
+  "appendonly": "yes",
+  "ok": true,
+  "error": "",
+  "base_url": "http://127.0.0.1:8097",
+  "workers": [
+    "worker-1",
+    "worker-2"
+  ],
+  "llm": "agent_mode=mock, LLM_BACKEND=mock, LLM_REAL_CALL_BUDGET=0, article fetch off, reddit off, image prompt_only",
+  "official_load_test": {
+    "jobs": 4,
+    "wall_s": 1.129237600005581,
+    "job_per_s": 3.5422129053976157,
+    "avg_latency_ms": 288.0,
+    "p95_latency_ms": 321.0,
+    "latencies_ms": [
+      266.0,
+      321.0,
+      301.0,
+      264.0
+    ],
+    "completion_rate": 1.0,
+    "cache_hit_rate": 0.0,
+    "cache_hit_values": {
+      "miss": 4
+    },
+    "dead_letter_count": 0,
+    "worker_distribution": {
+      "worker-1": 2,
+      "worker-2": 2
+    },
+    "statuses": {
+      "completed": 4
+    },
+    "llm_modes": {
+      "mock": 4
+    },
+    "llm_real_calls_used": 0,
+    "rows_brief": [
+      {
+        "job_id": "f89bfecb-9495-4728-95f9-1521cfba3128",
+        "status": "completed",
+        "latency_ms": "266",
+        "cache_hit": "miss",
+        "claimed_by": "worker-1",
+        "llm_mode": "mock",
+        "llm_provider": "mock",
+        "llm_real_calls_used": "0"
+      },
+      {
+        "job_id": "8d93d31f-6ad5-451d-b723-077b5764ca79",
+        "status": "completed",
+        "latency_ms": "321",
+        "cache_hit": "miss",
+        "claimed_by": "worker-2",
+        "llm_mode": "mock",
+        "llm_provider": "mock",
+        "llm_real_calls_used": "0"
+      },
+      {
+        "job_id": "e9c94c51-4a16-40f9-a131-33aa1694eb75",
+        "status": "completed",
+        "latency_ms": "301",
+        "cache_hit": "miss",
+        "claimed_by": "worker-1",
+        "llm_mode": "mock",
+        "llm_provider": "mock",
+        "llm_real_calls_used": "0"
+      },
+      {
+        "job_id": "0c9d5eb5-9870-4f54-847a-84569b630f61",
+        "status": "completed",
+        "latency_ms": "264",
+        "cache_hit": "miss",
+        "claimed_by": "worker-2",
+        "llm_mode": "mock",
+        "llm_provider": "mock",
+        "llm_real_calls_used": "0"
+      }
+    ],
+    "exit_code": 0,
+    "command": "node scripts/load-test.js --users 2 --jobs 2 --agent-mode mock --cache false --reddit false"
+  },
+  "larger_run": {
+    "jobs": 20,
+    "wall_s": 3.767202400005772,
+    "job_per_s": 5.3089794166539495,
+    "avg_latency_ms": 293.2,
+    "p95_latency_ms": 325.0,
+    "latencies_ms": [
+      299.0,
+      247.0,
+      315.0,
+      315.0,
+      304.0,
+      310.0,
+      285.0,
+      295.0,
+      265.0,
+      266.0,
+      307.0,
+      290.0,
+      231.0,
+      311.0,
+      305.0,
+      275.0,
+      297.0,
+      325.0,
+      280.0,
+      342.0
+    ],
+    "completion_rate": 1.0,
+    "cache_hit_rate": 0.0,
+    "cache_hit_values": {
+      "miss": 20
+    },
+    "dead_letter_count": 0,
+    "worker_distribution": {
+      "worker-2": 10,
+      "worker-1": 10
+    },
+    "statuses": {
+      "completed": 20
+    },
+    "llm_modes": {
+      "mock": 20
+    },
+    "llm_real_calls_used": 0,
+    "rows_brief": [
+      {
+        "job_id": "5bf49600-5ff9-4971-b4e6-b8cd0e87c76e",
+        "status": "completed",
+        "latency_ms": "299",
+        "cache_hit": "miss",
+        "claimed_by": "worker-2",
+        "llm_mode": "mock",
+        "llm_provider": "mock",
+        "llm_real_calls_used": "0"
+      },
+      {
+        "job_id": "5be1f8a5-2928-4a02-9794-0afe3016848e",
+        "status": "completed",
+        "latency_ms": "247",
+        "cache_hit": "miss",
+        "claimed_by": "worker-1",
+        "llm_mode": "mock",
+        "llm_provider": "mock",
+        "llm_real_calls_used": "0"
+      },
+      {
+        "job_id": "427eaec5-e7be-44b0-998d-962db45d67b2",
+        "status": "completed",
+        "latency_ms": "315",
+        "cache_hit": "miss",
+        "claimed_by": "worker-1",
+        "llm_mode": "mock",
+        "llm_provider": "mock",
+        "llm_real_calls_used": "0"
+      },
+      {
+        "job_id": "c27e8277-ae90-41eb-a249-8eaaaeb4db9d",
+        "status": "completed",
+        "latency_ms": "315",
+        "cache_hit": "miss",
+        "claimed_by": "worker-2",
+        "llm_mode": "mock",
+        "llm_provider": "mock",
+        "llm_real_calls_used": "0"
+      },
+      {
+        "job_id": "bbe0f521-e5b5-49b8-9247-de734a777f90",
+        "status": "completed",
+        "latency_ms": "304",
+        "cache_hit": "miss",
+        "claimed_by": "worker-2",
+        "llm_mode": "mock",
+        "llm_provider": "mock",
+        "llm_real_calls_used": "0"
+      },
+      {
+        "job_id": "42f69d27-53f7-43f3-8fea-9e32a97214f2",
+        "status": "completed",
+        "latency_ms": "310",
+        "cache_hit": "miss",
+        "claimed_by": "worker-1",
+        "llm_mode": "mock",
+        "llm_provider": "mock",
+        "llm_real_calls_used": "0"
+      },
+      {
+        "job_id": "be1378fe-db79-48b5-b8ee-f144dbd079b1",
+        "status": "completed",
+        "latency_ms": "285",
+        "cache_hit": "miss",
+        "claimed_by": "worker-1",
+        "llm_mode": "mock",
+        "llm_provider": "mock",
+        "llm_real_calls_used": "0"
+      },
+      {
+        "job_id": "288bcce6-19f4-4e8f-9dda-90218ba93209",
+        "status": "completed",
+        "latency_ms": "295",
+        "cache_hit": "miss",
+        "claimed_by": "worker-2",
+        "llm_mode": "mock",
+        "llm_provider": "mock",
+        "llm_real_calls_used": "0"
+      },
+      {
+        "job_id": "a5c24c8f-48d3-4315-beed-9673f9b5f9a9",
+        "status": "completed",
+        "latency_ms": "265",
+        "cache_hit": "miss",
+        "claimed_by": "worker-2",
+        "llm_mode": "mock",
+        "llm_provider": "mock",
+        "llm_real_calls_used": "0"
+      },
+      {
+        "job_id": "bdf1b55a-4865-40d3-b66d-95e91731da0b",
+        "status": "completed",
+        "latency_ms": "266",
+        "cache_hit": "miss",
+        "claimed_by": "worker-1",
+        "llm_mode": "mock",
+        "llm_provider": "mock",
+        "llm_real_calls_used": "0"
+      },
+      {
+        "job_id": "8d8e9f4b-7eb9-4d4f-a054-ba1c80492bd3",
+        "status": "completed",
+        "latency_ms": "307",
+        "cache_hit": "miss",
+        "claimed_by": "worker-1",
+        "llm_mode": "mock",
+        "llm_provider": "mock",
+        "llm_real_calls_used": "0"
+      },
+      {
+        "job_id": "95aa1fcd-d6f1-4cbc-8f2f-1df34b76effc",
+        "status": "completed",
+        "latency_ms": "290",
+        "cache_hit": "miss",
+        "claimed_by": "worker-2",
+        "llm_mode": "mock",
+        "llm_provider": "mock",
+        "llm_real_calls_used": "0"
+      },
+      {
+        "job_id": "873d0d2a-53cd-4e3b-a71d-c54988c38ca7",
+        "status": "completed",
+        "latency_ms": "231",
+        "cache_hit": "miss",
+        "claimed_by": "worker-2",
+        "llm_mode": "mock",
+        "llm_provider": "mock",
+        "llm_real_calls_used": "0"
+      },
+      {
+        "job_id": "2bc018a3-b084-42c7-b3e2-a1aa0f47640e",
+        "status": "completed",
+        "latency_ms": "311",
+        "cache_hit": "miss",
+        "claimed_by": "worker-1",
+        "llm_mode": "mock",
+        "llm_provider": "mock",
+        "llm_real_calls_used": "0"
+      },
+      {
+        "job_id": "1647d09e-6e8c-4968-86ac-4e9d29fe314c",
+        "status": "completed",
+        "latency_ms": "305",
+        "cache_hit": "miss",
+        "claimed_by": "worker-1",
+        "llm_mode": "mock",
+        "llm_provider": "mock",
+        "llm_real_calls_used": "0"
+      },
+      {
+        "job_id": "a99dbcd7-0f96-4f39-981a-cf86941259be",
+        "status": "completed",
+        "latency_ms": "275",
+        "cache_hit": "miss",
+        "claimed_by": "worker-2",
+        "llm_mode": "mock",
+        "llm_provider": "mock",
+        "llm_real_calls_used": "0"
+      },
+      {
+        "job_id": "d4453791-ab4a-4925-a295-3ffe351dd2ef",
+        "status": "completed",
+        "latency_ms": "297",
+        "cache_hit": "miss",
+        "claimed_by": "worker-1",
+        "llm_mode": "mock",
+        "llm_provider": "mock",
+        "llm_real_calls_used": "0"
+      },
+      {
+        "job_id": "514a6541-49b8-4094-9b70-86c1bc447f41",
+        "status": "completed",
+        "latency_ms": "325",
+        "cache_hit": "miss",
+        "claimed_by": "worker-2",
+        "llm_mode": "mock",
+        "llm_provider": "mock",
+        "llm_real_calls_used": "0"
+      },
+      {
+        "job_id": "1401f475-ea58-4e86-ad87-f417f81da274",
+        "status": "completed",
+        "latency_ms": "280",
+        "cache_hit": "miss",
+        "claimed_by": "worker-1",
+        "llm_mode": "mock",
+        "llm_provider": "mock",
+        "llm_real_calls_used": "0"
+      },
+      {
+        "job_id": "97930f6c-74f5-40ca-a3f3-f84bf629208a",
+        "status": "completed",
+        "latency_ms": "342",
+        "cache_hit": "miss",
+        "claimed_by": "worker-2",
+        "llm_mode": "mock",
+        "llm_provider": "mock",
+        "llm_real_calls_used": "0"
+      }
+    ],
+    "users": 2,
+    "jobs_per_user": 10,
+    "unfinished": [],
+    "recent_ids_unchanged_check": true
+  },
+  "dead_letter_stream_len": 0,
+  "log_scan": {
+    "external_markers": []
+  },
+  "load_test_stdout": "┌─────────┬───────────────┬────────────────────────────────────────┬─────────────┬────────────┬──────────┬───────────┬────────────┬────────────┐\n│ (index) │ clientId      │ jobId                                  │ status      │ latency_ms │ llm_mode │ cache_hit │ claimed_by │ elapsed_ms │\n├─────────┼───────────────┼────────────────────────────────────────┼─────────────┼────────────┼──────────┼───────────┼────────────┼────────────┤\n│ 0       │ \u001b[32m'load-user-1'\u001b[39m │ \u001b[32m'0c9d5eb5-9870-4f54-847a-84569b630f61'\u001b[39m │ \u001b[32m'completed'\u001b[39m │ \u001b[32m'264'\u001b[39m      │ \u001b[32m'mock'\u001b[39m   │ \u001b[32m'miss'\u001b[39m    │ \u001b[32m'worker-2'\u001b[39m │ \u001b[33m1023\u001b[39m       │\n│ 1       │ \u001b[32m'load-user-1'\u001b[39m │ \u001b[32m'f89bfecb-9495-4728-95f9-1521cfba3128'\u001b[39m │ \u001b[32m'completed'\u001b[39m │ \u001b[32m'266'\u001b[39m      │ \u001b[32m'mock'\u001b[39m   │ \u001b[32m'miss'\u001b[39m    │ \u001b[32m'worker-1'\u001b[39m │ \u001b[33m1023\u001b[39m       │\n│ 2       │ \u001b[32m'load-user-2'\u001b[39m │ \u001b[32m'e9c94c51-4a16-40f9-a131-33aa1694eb75'\u001b[39m │ \u001b[32m'completed'\u001b[39m │ \u001b[32m'301'\u001b[39m      │ \u001b[32m'mock'\u001b[39m   │ \u001b[32m'miss'\u001b[39m    │ \u001b[32m'worker-1'\u001b[39m │ \u001b[33m1022\u001b[39m       │\n│ 3       │ \u001b[32m'load-user-2'\u001b[39m │ \u001b[32m'8d93d31f-6ad5-451d-b723-077b5764ca79'\u001b[39m │ \u001b[32m'completed'\u001b[39m │ \u001b[32m'321'\u001b[39m      │ \u001b[32m'mock'\u001b[39m   │ \u001b[32m'miss'\u001b[39m    │ \u001b[32m'worker-2'\u001b[39m │ \u001b[33m1021\u001b[39m       │\n└─────────┴───────────────┴────────────────────────────────────────┴─────────────┴────────────┴──────────┴───────────┴────────────┴────────────┘\nWorker distribution:\n┌─────────┬────────────┬───────┐\n│ (index) │ worker     │ count │\n├─────────┼────────────┼───────┤\n│ 0       │ \u001b[32m'worker-2'\u001b[39m │ \u001b[33m2\u001b[39m     │\n│ 1       │ \u001b[32m'worker-1'\u001b[39m │ \u001b[33m2\u001b[39m     │\n└─────────┴────────────┴───────┘\n(node:36680) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+  "interference": false,
+  "interference_reasons": [],
+  "observation": {
+    "baseline": {
+      "samples": 3,
+      "cpu_median": 9.834233563047123,
+      "cpu_max": 12.525590917550717,
+      "load1_median": 0.02,
+      "load1_max": 0.02,
+      "loadavg_source": "wsl:/proc/loadavg",
+      "container_max": {
+        "newsagent-bench-redis": 0.49,
+        "newsagent-tests-redis": 2.87,
+        "webserver-mysql": 0.54
+      },
+      "raw_samples": [
+        {
+          "t_unix": 1795618045.089056,
+          "cpu_percent": 8.091123330714847,
+          "loadavg": {
+            "1": 0.02,
+            "5": 0.08,
+            "15": 0.16,
+            "raw": "0.02 0.08 0.16 1/602 98780",
+            "source": "wsl:/proc/loadavg"
+          },
+          "containers": [
+            {
+              "name": "newsagent-bench-redis",
+              "cpu_percent": 0.49,
+              "mem": "3.465MiB / 7.753GiB"
+            },
+            {
+              "name": "newsagent-tests-redis",
+              "cpu_percent": 0.32,
+              "mem": "10.48MiB / 7.753GiB"
+            },
+            {
+              "name": "webserver-mysql",
+              "cpu_percent": 0.42,
+              "mem": "386.9MiB / 7.753GiB"
+            }
+          ]
+        },
+        {
+          "t_unix": 1795618049.2989914,
+          "cpu_percent": 9.834233563047123,
+          "loadavg": {
+            "1": 0.02,
+            "5": 0.07,
+            "15": 0.16,
+            "raw": "0.02 0.07 0.16 1/601 98786",
+            "source": "wsl:/proc/loadavg"
+          },
+          "containers": [
+            {
+              "name": "newsagent-bench-redis",
+              "cpu_percent": 0.41,
+              "mem": "3.703MiB / 7.753GiB"
+            },
+            {
+              "name": "newsagent-tests-redis",
+              "cpu_percent": 2.87,
+              "mem": "11.32MiB / 7.753GiB"
+            },
+            {
+              "name": "webserver-mysql",
+              "cpu_percent": 0.54,
+              "mem": "386.9MiB / 7.753GiB"
+            }
+          ]
+        },
+        {
+          "t_unix": 1795618053.470684,
+          "cpu_percent": 12.525590917550717,
+          "loadavg": {
+            "1": 0.02,
+            "5": 0.07,
+            "15": 0.16,
+            "raw": "0.02 0.07 0.16 1/601 98793",
+            "source": "wsl:/proc/loadavg"
+          },
+          "containers": [
+            {
+              "name": "newsagent-bench-redis",
+              "cpu_percent": 0.41,
+              "mem": "3.703MiB / 7.753GiB"
+            },
+            {
+              "name": "newsagent-tests-redis",
+              "cpu_percent": 2.38,
+              "mem": "11.79MiB / 7.753GiB"
+            },
+            {
+              "name": "webserver-mysql",
+              "cpu_percent": 0.38,
+              "mem": "386.9MiB / 7.753GiB"
+            }
+          ]
+        }
+      ]
+    },
+    "pre": {
+      "samples": 3,
+      "cpu_median": 10.500807754442649,
+      "cpu_max": 11.677203421346226,
+      "load1_median": 0.02,
+      "load1_max": 0.02,
+      "loadavg_source": "wsl:/proc/loadavg",
+      "container_max": {
+        "newsagent-bench-redis": 0.41,
+        "newsagent-tests-redis": 2.86,
+        "webserver-mysql": 0.39
+      },
+      "raw_samples": [
+        {
+          "t_unix": 1795618066.3840427,
+          "cpu_percent": 10.500807754442649,
+          "loadavg": {
+            "1": 0.02,
+            "5": 0.07,
+            "15": 0.15,
+            "raw": "0.02 0.07 0.15 1/605 98808",
+            "source": "wsl:/proc/loadavg"
+          },
+          "containers": [
+            {
+              "name": "newsagent-bench-redis",
+              "cpu_percent": 0.37,
+              "mem": "3.84MiB / 7.753GiB"
+            },
+            {
+              "name": "newsagent-tests-redis",
+              "cpu_percent": 1.61,
+              "mem": "12.17MiB / 7.753GiB"
+            },
+            {
+              "name": "webserver-mysql",
+              "cpu_percent": 0.39,
+              "mem": "386.9MiB / 7.753GiB"
+            }
+          ]
+        },
+        {
+          "t_unix": 1795618070.1024628,
+          "cpu_percent": 8.286604361370717,
+          "loadavg": {
+            "1": 0.02,
+            "5": 0.07,
+            "15": 0.15,
+            "raw": "0.02 0.07 0.15 1/604 98814",
+            "source": "wsl:/proc/loadavg"
+          },
+          "containers": [
+            {
+              "name": "newsagent-bench-redis",
+              "cpu_percent": 0.35,
+              "mem": "4.098MiB / 7.753GiB"
+            },
+            {
+              "name": "newsagent-tests-redis",
+              "cpu_percent": 1.86,
+              "mem": "12.03MiB / 7.753GiB"
+            },
+            {
+              "name": "webserver-mysql",
+              "cpu_percent": 0.39,
+              "mem": "386.9MiB / 7.753GiB"
+            }
+          ]
+        },
+        {
+          "t_unix": 1795618074.2818637,
+          "cpu_percent": 11.677203421346226,
+          "loadavg": {
+            "1": 0.01,
+            "5": 0.07,
+            "15": 0.15,
+            "raw": "0.01 0.07 0.15 1/605 98819",
+            "source": "wsl:/proc/loadavg"
+          },
+          "containers": [
+            {
+              "name": "newsagent-bench-redis",
+              "cpu_percent": 0.41,
+              "mem": "4.098MiB / 7.753GiB"
+            },
+            {
+              "name": "newsagent-tests-redis",
+              "cpu_percent": 2.86,
+              "mem": "11.85MiB / 7.753GiB"
+            },
+            {
+              "name": "webserver-mysql",
+              "cpu_percent": 0.39,
+              "mem": "386.9MiB / 7.753GiB"
+            }
+          ]
+        }
+      ]
+    },
+    "during_summary": {
+      "samples": 1,
+      "cpu_median": 16.558357161424485,
+      "cpu_max": 16.558357161424485,
+      "load1_median": 0.01,
+      "load1_max": 0.01,
+      "loadavg_source": "wsl:/proc/loadavg",
+      "container_max": {
+        "newsagent-bench-redis": 2.11,
+        "newsagent-tests-redis": 3.54,
+        "webserver-mysql": 0.42
+      }
+    },
+    "during_samples": [
+      {
+        "t_unix": 1795618080.05336,
+        "cpu_percent": 16.558357161424485,
+        "loadavg": {
+          "1": 0.01,
+          "5": 0.07,
+          "15": 0.15,
+          "raw": "0.01 0.07 0.15 1/604 98825",
+          "source": "wsl:/proc/loadavg"
+        },
+        "containers": [
+          {
+            "name": "newsagent-bench-redis",
+            "cpu_percent": 2.11,
+            "mem": "5.484MiB / 7.753GiB"
+          },
+          {
+            "name": "newsagent-tests-redis",
+            "cpu_percent": 3.54,
+            "mem": "13.56MiB / 7.753GiB"
+          },
+          {
+            "name": "webserver-mysql",
+            "cpu_percent": 0.42,
+            "mem": "386.9MiB / 7.753GiB"
+          }
+        ]
+      }
+    ],
+    "foreign_processes_top": [
+      {
+        "pid": 0,
+        "name": "System Idle Process",
+        "cpu_seconds": 97.047
+      },
+      {
+        "pid": 2256,
+        "name": "dwm.exe",
+        "cpu_seconds": 2.625
+      },
+      {
+        "pid": 39008,
+        "name": "Grok Bot.exe",
+        "cpu_seconds": 1.375
+      }
+    ],
+    "wall_s": 5.188818299997365,
+    "active_workers": 4,
+    "interference": false,
+    "interference_reasons": []
+  }
+}

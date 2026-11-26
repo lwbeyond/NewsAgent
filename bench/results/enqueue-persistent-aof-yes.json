@@ -1,0 +1,746 @@
+{
+  "section": "enqueue",
+  "tag": "persistent-aof-yes",
+  "appendonly": "yes",
+  "client_kind": "persistent",
+  "client_note": "bench.persistent.PersistentRedisClient reuses one TCP per process; TCP_NODELAY; production client unchanged",
+  "messages": 20000,
+  "runs_requested": 3,
+  "concurrency": [
+    1,
+    8,
+    32
+  ],
+  "command_sequence": [
+    "HSET job:{id}",
+    "LPUSH jobs:recent",
+    "LTRIM jobs:recent 0 99",
+    "LPUSH jobs:recent:client:{client}",
+    "LTRIM jobs:recent:client:{client} 0 49",
+    "XADD job:{id}:events",
+    "XADD news_comment_jobs"
+  ],
+  "client": "persistent",
+  "percentile": "nearest-rank ceil(p/100*n)",
+  "cells": [
+    {
+      "concurrency": 1,
+      "messages": 20000,
+      "median": {
+        "msgs_per_s": 335.1809136551392,
+        "p50_ms": 2.8798999992432073,
+        "p99_ms": 5.043700002715923,
+        "runs": 3,
+        "each_msgs_per_s": [
+          329.56976688843235,
+          335.1809136551392,
+          338.6697767118666
+        ],
+        "each_p50_ms": [
+          2.8861000027973205,
+          2.8798999992432073,
+          2.8575999895110726
+        ],
+        "each_p99_ms": [
+          5.430300006992184,
+          5.043700002715923,
+          4.913399985525757
+        ]
+      },
+      "accepted": [
+        {
+          "ok": true,
+          "error": "",
+          "concurrency": 1,
+          "messages": 20000,
+          "run_index": 1,
+          "run_id": "edc354e6",
+          "elapsed_s": 60.6851781,
+          "count": 20000,
+          "xlen": 20000,
+          "retries": 0,
+          "msgs_per_s": 329.56976688843235,
+          "p50_ms": 2.8861000027973205,
+          "p99_ms": 5.430300006992184,
+          "producer_errors": [],
+          "client_kind": "persistent",
+          "time_wait_before": 8405,
+          "time_wait_after": 5593,
+          "aof_current_size": 22474570,
+          "interference": false,
+          "interference_reasons": [],
+          "observation_summary": {
+            "during": {
+              "samples": 12,
+              "cpu_median": 15.822601700174918,
+              "cpu_max": 16.81600955794504,
+              "load1_median": 0.25,
+              "load1_max": 0.32,
+              "loadavg_source": "wsl:/proc/loadavg",
+              "container_max": {
+                "newsagent-bench-redis": 10.91,
+                "newsagent-tests-redis": 0.39,
+                "webserver-mysql": 0.48
+              }
+            },
+            "foreign_processes_top": [
+              {
+                "pid": 0,
+                "name": "System Idle Process",
+                "cpu_seconds": 1053.078
+              },
+              {
+                "pid": 2256,
+                "name": "dwm.exe",
+                "cpu_seconds": 28.891
+              },
+              {
+                "pid": 11520,
+                "name": "Grok Bot.exe",
+                "cpu_seconds": 10.031
+              },
+              {
+                "pid": 39008,
+                "name": "Grok Bot.exe",
+                "cpu_seconds": 8.656
+              },
+              {
+                "pid": 7536,
+                "name": "MsMpEng.exe",
+                "cpu_seconds": 4.297
+              },
+              {
+                "pid": 24672,
+                "name": "wsl.exe",
+                "cpu_seconds": 3.781
+              },
+              {
+                "pid": 16892,
+                "name": "verge-mihomo.exe",
+                "cpu_seconds": 1.922
+              },
+              {
+                "pid": 29248,
+                "name": "QQ.exe",
+                "cpu_seconds": 1.922
+              }
+            ],
+            "reasons": []
+          }
+        },
+        {
+          "ok": true,
+          "error": "",
+          "concurrency": 1,
+          "messages": 20000,
+          "run_index": 2,
+          "run_id": "2b154593",
+          "elapsed_s": 59.6692687,
+          "count": 20000,
+          "xlen": 20000,
+          "retries": 0,
+          "msgs_per_s": 335.1809136551392,
+          "p50_ms": 2.8798999992432073,
+          "p99_ms": 5.043700002715923,
+          "producer_errors": [],
+          "client_kind": "persistent",
+          "time_wait_before": 2787,
+          "time_wait_after": 6,
+          "aof_current_size": 44949117,
+          "interference": false,
+          "interference_reasons": [],
+          "observation_summary": {
+            "during": {
+              "samples": 12,
+              "cpu_median": 14.44758288228767,
+              "cpu_max": 16.7071787392643,
+              "load1_median": 0.28,
+              "load1_max": 0.55,
+              "loadavg_source": "wsl:/proc/loadavg",
+              "container_max": {
+                "newsagent-bench-redis": 10.91,
+                "newsagent-tests-redis": 0.37,
+                "webserver-mysql": 0.41
+              }
+            },
+            "foreign_processes_top": [
+              {
+                "pid": 0,
+                "name": "System Idle Process",
+                "cpu_seconds": 1041.062
+              },
+              {
+                "pid": 2256,
+                "name": "dwm.exe",
+                "cpu_seconds": 27.469
+              },
+              {
+                "pid": 39008,
+                "name": "Grok Bot.exe",
+                "cpu_seconds": 10.234
+              },
+              {
+                "pid": 11520,
+                "name": "Grok Bot.exe",
+                "cpu_seconds": 8.359
+              },
+              {
+                "pid": 7536,
+                "name": "MsMpEng.exe",
+                "cpu_seconds": 5.5
+              },
+              {
+                "pid": 24672,
+                "name": "wsl.exe",
+                "cpu_seconds": 3.922
+              },
+              {
+                "pid": 16892,
+                "name": "verge-mihomo.exe",
+                "cpu_seconds": 2.188
+              },
+              {
+                "pid": 21740,
+                "name": "svchost.exe",
+                "cpu_seconds": 1.453
+              }
+            ],
+            "reasons": []
+          }
+        },
+        {
+          "ok": true,
+          "error": "",
+          "concurrency": 1,
+          "messages": 20000,
+          "run_index": 3,
+          "run_id": "42fc49f4",
+          "elapsed_s": 59.0545758,
+          "count": 20000,
+          "xlen": 20000,
+          "retries": 0,
+          "msgs_per_s": 338.6697767118666,
+          "p50_ms": 2.8575999895110726,
+          "p99_ms": 4.913399985525757,
+          "producer_errors": [],
+          "client_kind": "persistent",
+          "time_wait_before": 8,
+          "time_wait_after": 6,
+          "aof_current_size": 11170364,
+          "interference": false,
+          "interference_reasons": [],
+          "observation_summary": {
+            "during": {
+              "samples": 12,
+              "cpu_median": 14.5236831910155,
+              "cpu_max": 14.962178517397883,
+              "load1_median": 0.475,
+              "load1_max": 0.61,
+              "loadavg_source": "wsl:/proc/loadavg",
+              "container_max": {
+                "newsagent-bench-redis": 14.32,
+                "newsagent-tests-redis": 0.38,
+                "webserver-mysql": 0.47
+              }
+            },
+            "foreign_processes_top": [
+              {
+                "pid": 0,
+                "name": "System Idle Process",
+                "cpu_seconds": 1047.766
+              },
+              {
+                "pid": 2256,
+                "name": "dwm.exe",
+                "cpu_seconds": 27.562
+              },
+              {
+                "pid": 39008,
+                "name": "Grok Bot.exe",
+                "cpu_seconds": 10.062
+              },
+              {
+                "pid": 11520,
+                "name": "Grok Bot.exe",
+                "cpu_seconds": 8.0
+              },
+              {
+                "pid": 24672,
+                "name": "wsl.exe",
+                "cpu_seconds": 3.531
+              },
+              {
+                "pid": 7536,
+                "name": "MsMpEng.exe",
+                "cpu_seconds": 2.359
+              },
+              {
+                "pid": 16892,
+                "name": "verge-mihomo.exe",
+                "cpu_seconds": 2.016
+              },
+              {
+                "pid": 21740,
+                "name": "svchost.exe",
+                "cpu_seconds": 1.734
+              }
+            ],
+            "reasons": []
+          }
+        }
+      ],
+      "discarded": []
+    },
+    {
+      "concurrency": 8,
+      "messages": 20000,
+      "median": {
+        "msgs_per_s": 1833.230204968153,
+        "p50_ms": 4.239799993229099,
+        "p99_ms": 6.507700003567152,
+        "runs": 3,
+        "each_msgs_per_s": [
+          1833.230204968153,
+          1797.5468787867853,
+          1850.6294596873545
+        ],
+        "each_p50_ms": [
+          4.239799993229099,
+          4.281500005163252,
+          4.20099998882506
+        ],
+        "each_p99_ms": [
+          6.481499993242323,
+          6.986099993810058,
+          6.507700003567152
+        ]
+      },
+      "accepted": [
+        {
+          "ok": true,
+          "error": "",
+          "concurrency": 8,
+          "messages": 20000,
+          "run_index": 1,
+          "run_id": "0756844d",
+          "elapsed_s": 10.9097046,
+          "count": 20000,
+          "xlen": 20000,
+          "retries": 0,
+          "msgs_per_s": 1833.230204968153,
+          "p50_ms": 4.239799993229099,
+          "p99_ms": 6.481499993242323,
+          "producer_errors": [],
+          "client_kind": "persistent",
+          "time_wait_before": 8,
+          "time_wait_after": 17,
+          "aof_current_size": 33068317,
+          "interference": false,
+          "interference_reasons": [],
+          "observation_summary": {
+            "during": {
+              "samples": 2,
+              "cpu_median": 29.337922629032896,
+              "cpu_max": 30.141474311243485,
+              "load1_median": 0.675,
+              "load1_max": 0.98,
+              "loadavg_source": "wsl:/proc/loadavg",
+              "container_max": {
+                "newsagent-bench-redis": 25.32,
+                "newsagent-tests-redis": 0.38,
+                "webserver-mysql": 0.45
+              }
+            },
+            "foreign_processes_top": [
+              {
+                "pid": 0,
+                "name": "System Idle Process",
+                "cpu_seconds": 164.891
+              },
+              {
+                "pid": 2256,
+                "name": "dwm.exe",
+                "cpu_seconds": 5.391
+              },
+              {
+                "pid": 39008,
+                "name": "Grok Bot.exe",
+                "cpu_seconds": 2.031
+              },
+              {
+                "pid": 24672,
+                "name": "wsl.exe",
+                "cpu_seconds": 1.891
+              },
+              {
+                "pid": 11520,
+                "name": "Grok Bot.exe",
+                "cpu_seconds": 1.5
+              }
+            ],
+            "reasons": []
+          }
+        },
+        {
+          "ok": true,
+          "error": "",
+          "concurrency": 8,
+          "messages": 20000,
+          "run_index": 2,
+          "run_id": "1d5250af",
+          "elapsed_s": 11.1262745,
+          "count": 20000,
+          "xlen": 20000,
+          "retries": 0,
+          "msgs_per_s": 1797.5468787867853,
+          "p50_ms": 4.281500005163252,
+          "p99_ms": 6.986099993810058,
+          "producer_errors": [],
+          "client_kind": "persistent",
+          "time_wait_before": 19,
+          "time_wait_after": 28,
+          "aof_current_size": 54967854,
+          "interference": false,
+          "interference_reasons": [],
+          "observation_summary": {
+            "during": {
+              "samples": 2,
+              "cpu_median": 33.64314856315842,
+              "cpu_max": 35.690060005217845,
+              "load1_median": 0.9299999999999999,
+              "load1_max": 0.97,
+              "loadavg_source": "wsl:/proc/loadavg",
+              "container_max": {
+                "newsagent-bench-redis": 27.6,
+                "newsagent-tests-redis": 0.39,
+                "webserver-mysql": 0.49
+              }
+            },
+            "foreign_processes_top": [
+              {
+                "pid": 0,
+                "name": "System Idle Process",
+                "cpu_seconds": 160.594
+              },
+              {
+                "pid": 2256,
+                "name": "dwm.exe",
+                "cpu_seconds": 5.328
+              },
+              {
+                "pid": 39008,
+                "name": "Grok Bot.exe",
+                "cpu_seconds": 2.5
+              },
+              {
+                "pid": 24672,
+                "name": "wsl.exe",
+                "cpu_seconds": 2.078
+              },
+              {
+                "pid": 29248,
+                "name": "QQ.exe",
+                "cpu_seconds": 1.844
+              },
+              {
+                "pid": 11520,
+                "name": "Grok Bot.exe",
+                "cpu_seconds": 1.516
+              },
+              {
+                "pid": 7536,
+                "name": "MsMpEng.exe",
+                "cpu_seconds": 1.172
+              }
+            ],
+            "reasons": []
+          }
+        },
+        {
+          "ok": true,
+          "error": "",
+          "concurrency": 8,
+          "messages": 20000,
+          "run_index": 3,
+          "run_id": "eb161c35",
+          "elapsed_s": 10.8071337,
+          "count": 20000,
+          "xlen": 20000,
+          "retries": 0,
+          "msgs_per_s": 1850.6294596873545,
+          "p50_ms": 4.20099998882506,
+          "p99_ms": 6.507700003567152,
+          "producer_errors": [],
+          "client_kind": "persistent",
+          "time_wait_before": 27,
+          "time_wait_after": 35,
+          "aof_current_size": 15784375,
+          "interference": false,
+          "interference_reasons": [],
+          "observation_summary": {
+            "during": {
+              "samples": 2,
+              "cpu_median": 31.34664502375702,
+              "cpu_max": 31.73450868550687,
+              "load1_median": 0.655,
+              "load1_max": 0.67,
+              "loadavg_source": "wsl:/proc/loadavg",
+              "container_max": {
+                "newsagent-bench-redis": 25.73,
+                "newsagent-tests-redis": 0.4,
+                "webserver-mysql": 0.45
+              }
+            },
+            "foreign_processes_top": [
+              {
+                "pid": 0,
+                "name": "System Idle Process",
+                "cpu_seconds": 158.828
+              },
+              {
+                "pid": 2256,
+                "name": "dwm.exe",
+                "cpu_seconds": 5.391
+              },
+              {
+                "pid": 39008,
+                "name": "Grok Bot.exe",
+                "cpu_seconds": 2.297
+              },
+              {
+                "pid": 24672,
+                "name": "wsl.exe",
+                "cpu_seconds": 1.938
+              },
+              {
+                "pid": 11520,
+                "name": "Grok Bot.exe",
+                "cpu_seconds": 1.656
+              }
+            ],
+            "reasons": []
+          }
+        }
+      ],
+      "discarded": []
+    },
+    {
+      "concurrency": 32,
+      "messages": 20000,
+      "median": {
+        "msgs_per_s": 4521.003213325639,
+        "p50_ms": 6.777000002330169,
+        "p99_ms": 10.528500002692454,
+        "runs": 3,
+        "each_msgs_per_s": [
+          4524.703330473494,
+          4521.003213325639,
+          4493.271729978813
+        ],
+        "each_p50_ms": [
+          6.738700001733378,
+          6.777700007660314,
+          6.777000002330169
+        ],
+        "each_p99_ms": [
+          10.528500002692454,
+          9.983700001612306,
+          11.365400001523085
+        ]
+      },
+      "accepted": [
+        {
+          "ok": true,
+          "error": "",
+          "concurrency": 32,
+          "messages": 20000,
+          "run_index": 1,
+          "run_id": "4190ff33",
+          "elapsed_s": 4.4201793,
+          "count": 20000,
+          "xlen": 20000,
+          "retries": 0,
+          "msgs_per_s": 4524.703330473494,
+          "p50_ms": 6.738700001733378,
+          "p99_ms": 10.528500002692454,
+          "producer_errors": [],
+          "client_kind": "persistent",
+          "time_wait_before": 37,
+          "time_wait_after": 70,
+          "aof_current_size": 37595140,
+          "interference": false,
+          "interference_reasons": [],
+          "observation_summary": {
+            "during": {
+              "samples": 1,
+              "cpu_median": 69.90967741935484,
+              "cpu_max": 69.90967741935484,
+              "load1_median": 0.78,
+              "load1_max": 0.78,
+              "loadavg_source": "wsl:/proc/loadavg",
+              "container_max": {
+                "newsagent-bench-redis": 65.74,
+                "newsagent-tests-redis": 0.34,
+                "webserver-mysql": 0.48
+              }
+            },
+            "foreign_processes_top": [
+              {
+                "pid": 0,
+                "name": "System Idle Process",
+                "cpu_seconds": 49.5
+              },
+              {
+                "pid": 2256,
+                "name": "dwm.exe",
+                "cpu_seconds": 2.625
+              },
+              {
+                "pid": 24672,
+                "name": "wsl.exe",
+                "cpu_seconds": 1.641
+              },
+              {
+                "pid": 39008,
+                "name": "Grok Bot.exe",
+                "cpu_seconds": 1.375
+              }
+            ],
+            "reasons": []
+          }
+        },
+        {
+          "ok": true,
+          "error": "",
+          "concurrency": 32,
+          "messages": 20000,
+          "run_index": 2,
+          "run_id": "2c8143b7",
+          "elapsed_s": 4.4237969,
+          "count": 20000,
+          "xlen": 20000,
+          "retries": 0,
+          "msgs_per_s": 4521.003213325639,
+          "p50_ms": 6.777700007660314,
+          "p99_ms": 9.983700001612306,
+          "producer_errors": [],
+          "client_kind": "persistent",
+          "time_wait_before": 72,
+          "time_wait_after": 105,
+          "aof_current_size": 59413057,
+          "interference": false,
+          "interference_reasons": [],
+          "observation_summary": {
+            "during": {
+              "samples": 1,
+              "cpu_median": 70.81192189105859,
+              "cpu_max": 70.81192189105859,
+              "load1_median": 0.69,
+              "load1_max": 0.69,
+              "loadavg_source": "wsl:/proc/loadavg",
+              "container_max": {
+                "newsagent-bench-redis": 5.78,
+                "newsagent-tests-redis": 0.39,
+                "webserver-mysql": 0.64
+              }
+            },
+            "foreign_processes_top": [
+              {
+                "pid": 0,
+                "name": "System Idle Process",
+                "cpu_seconds": 50.516
+              },
+              {
+                "pid": 2256,
+                "name": "dwm.exe",
+                "cpu_seconds": 2.891
+              },
+              {
+                "pid": 24672,
+                "name": "wsl.exe",
+                "cpu_seconds": 1.625
+              },
+              {
+                "pid": 39008,
+                "name": "Grok Bot.exe",
+                "cpu_seconds": 1.547
+              },
+              {
+                "pid": 11520,
+                "name": "Grok Bot.exe",
+                "cpu_seconds": 1.156
+              }
+            ],
+            "reasons": []
+          }
+        },
+        {
+          "ok": true,
+          "error": "",
+          "concurrency": 32,
+          "messages": 20000,
+          "run_index": 3,
+          "run_id": "c242ea09",
+          "elapsed_s": 4.4510996,
+          "count": 20000,
+          "xlen": 20000,
+          "retries": 0,
+          "msgs_per_s": 4493.271729978813,
+          "p50_ms": 6.777000002330169,
+          "p99_ms": 11.365400001523085,
+          "producer_errors": [],
+          "client_kind": "persistent",
+          "time_wait_before": 107,
+          "time_wait_after": 140,
+          "aof_current_size": 18007305,
+          "interference": false,
+          "interference_reasons": [],
+          "observation_summary": {
+            "during": {
+              "samples": 1,
+              "cpu_median": 70.77955601445534,
+              "cpu_max": 70.77955601445534,
+              "load1_median": 0.53,
+              "load1_max": 0.53,
+              "loadavg_source": "wsl:/proc/loadavg",
+              "container_max": {
+                "newsagent-bench-redis": 7.89,
+                "newsagent-tests-redis": 0.44,
+                "webserver-mysql": 0.51
+              }
+            },
+            "foreign_processes_top": [
+              {
+                "pid": 0,
+                "name": "System Idle Process",
+                "cpu_seconds": 48.688
+              },
+              {
+                "pid": 2256,
+                "name": "dwm.exe",
+                "cpu_seconds": 2.656
+              },
+              {
+                "pid": 39008,
+                "name": "Grok Bot.exe",
+                "cpu_seconds": 1.703
+              },
+              {
+                "pid": 24672,
+                "name": "wsl.exe",
+                "cpu_seconds": 1.656
+              },
+              {
+                "pid": 11520,
+                "name": "Grok Bot.exe",
+                "cpu_seconds": 1.25
+              }
+            ],
+            "reasons": []
+          }
+        }
+      ],
+      "discarded": []
+    }
+  ]
+}

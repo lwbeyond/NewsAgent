@@ -1,0 +1,43 @@
+﻿measured_at=2026-11-25T22:56:58.7118724+08:00
+network=newsagent-bench-net
+redis_container=newsagent-bench-redis-linux
+redis_publish=none
+redis_volume=none
+python_network=container:newsagent-bench-redis-linux
+redis_addr=127.0.0.1:6379
+note=shared network namespace; Linux loopback, not the Docker bridge
+redis_image=redis:7-alpine
+redis_args=redis-server --appendonly yes
+python_image=python:3.12-alpine
+python_version=3.12.16 (main, Nov  5 2026, 19:26:55) [GCC 15.2.0]
+uname=Linux e2abaf060831 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 Linux
+ip_local_port_range=32768	60999
+tcp_tw_reuse=2
+tcp_fin_timeout=60
+redis_info_server:
+# Server
+redis_version:7.4.8
+redis_git_sha1:00000000
+redis_git_dirty:0
+redis_build_id:dc3fdca8addf42ba
+redis_mode:standalone
+os:Linux 6.6.87.2-microsoft-standard-WSL2 x86_64
+arch_bits:64
+monotonic_clock:POSIX clock_gettime
+multiplexing_api:epoll
+atomicvar_api:c11-builtin
+gcc_version:14.2.0
+process_id:1
+process_supervised:no
+run_id:33c62625e5fc5cb0e31ed3d44e897c132da2e575
+tcp_port:6379
+server_time_usec:1795618618700417
+uptime_in_seconds:1
+uptime_in_days:0
+hz:10
+configured_hz:10
+lru_clock:456506
+executable:/data/redis-server
+config_file:
+io_threads_active:0
+listener0:name=tcp,bind=*,bind=-::*,port=6379

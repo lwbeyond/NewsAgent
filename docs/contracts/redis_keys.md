@@ -37,7 +37,7 @@
 | Key 模式 | 类型 | 写入方 | 读取方 | 用途 |
 |---|---|---|---|---|
 | `job:{job_id}` | Hash | gateway / worker | gateway / worker | 单任务状态与结果 |
-| `job:{job_id}:lease` | String | worker | worker | 单任务执行租约，避免多 Worker 重复执行 |
+| `lease:job:{job_id}` | String | worker | worker | 单任务执行租约，避免多 Worker 重复执行。独立 `lease:` 前缀，不会与 `job:{job_id}` hash 或 `job:{job_id}:events` 别名 |
 | `job:{job_id}:events` | Stream | gateway / worker | gateway | 单任务事件流，供 SSE 转发 |
 | `jobs:recent` | List | gateway | gateway | 全局最近任务 ID 列表 |
 | `jobs:recent:client:{client_id}` | List | gateway | gateway | 按 client 维度保存最近任务 ID |
@@ -59,10 +59,10 @@
 
 ### Job Lease
 
-`job:{job_id}:lease` 当前由 Worker 在执行 pipeline 前写入：
+`lease:job:{job_id}` 当前由 Worker 在执行 pipeline 前写入：
 
 ```text
-SET job:{job_id}:lease <worker-token> NX PX <JOB_LEASE_TTL_MS>
+SET lease:job:{job_id} <worker-token> NX PX <JOB_LEASE_TTL_MS>
 ```
 
 释放时使用 Lua 脚本先比对 token，再删除 key，避免误删其他 Worker 后续抢到的 lease。

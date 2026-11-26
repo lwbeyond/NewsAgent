@@ -1,0 +1,426 @@
+{
+  "section": "enqueue",
+  "tag": "linux-lo-project-aof-yes",
+  "appendonly": "yes",
+  "client_kind": "project",
+  "client_note": "worker.queue.redis_stream.RedisClient opens one TCP per command",
+  "messages": 20000,
+  "runs_requested": 3,
+  "concurrency": [
+    1,
+    8,
+    32
+  ],
+  "command_sequence": [
+    "HSET job:{id}",
+    "LPUSH jobs:recent",
+    "LTRIM jobs:recent 0 99",
+    "LPUSH jobs:recent:client:{client}",
+    "LTRIM jobs:recent:client:{client} 0 49",
+    "XADD job:{id}:events",
+    "XADD news_comment_jobs"
+  ],
+  "client": "project",
+  "percentile": "nearest-rank ceil(p/100*n)",
+  "cells": [
+    {
+      "concurrency": 1,
+      "messages": 20000,
+      "median": {
+        "msgs_per_s": 1172.715201655201,
+        "p50_ms": 0.7579280008940259,
+        "p99_ms": 2.1639560000039637,
+        "runs": 3,
+        "each_msgs_per_s": [
+          1172.715201655201,
+          1080.4289397795803,
+          1196.5872951264141
+        ],
+        "each_p50_ms": [
+          0.7579280008940259,
+          0.8235939985752339,
+          0.7241359999170527
+        ],
+        "each_p99_ms": [
+          2.151345999664045,
+          2.2637139991275035,
+          2.1639560000039637
+        ]
+      },
+      "accepted": [
+        {
+          "ok": true,
+          "error": "",
+          "concurrency": 1,
+          "messages": 20000,
+          "run_index": 1,
+          "run_id": "455ad928",
+          "elapsed_s": 17.05443911,
+          "count": 20000,
+          "xlen": 20000,
+          "retries": 0,
+          "msgs_per_s": 1172.715201655201,
+          "p50_ms": 0.7579280008940259,
+          "p99_ms": 2.151345999664045,
+          "producer_errors": [],
+          "client_kind": "project",
+          "time_wait_before": 4,
+          "time_wait_after": 14116,
+          "aof_current_size": 22474570,
+          "interference": false,
+          "interference_reasons": [],
+          "observation_summary": {
+            "during": {
+              "samples": 5,
+              "cpu_median": 5.909771932745131,
+              "cpu_max": 6.105473298951922,
+              "load1_median": 0.33,
+              "load1_max": 0.39,
+              "loadavg_source": "/proc/loadavg",
+              "container_max": {}
+            },
+            "foreign_processes_top": [],
+            "reasons": []
+          }
+        },
+        {
+          "ok": true,
+          "error": "",
+          "concurrency": 1,
+          "messages": 20000,
+          "run_index": 2,
+          "run_id": "e8a3bb46",
+          "elapsed_s": 18.511166504,
+          "count": 20000,
+          "xlen": 20000,
+          "retries": 0,
+          "msgs_per_s": 1080.4289397795803,
+          "p50_ms": 0.8235939985752339,
+          "p99_ms": 2.2637139991275035,
+          "producer_errors": [],
+          "client_kind": "project",
+          "time_wait_before": 1,
+          "time_wait_after": 14116,
+          "aof_current_size": 44949117,
+          "interference": false,
+          "interference_reasons": [],
+          "observation_summary": {
+            "during": {
+              "samples": 6,
+              "cpu_median": 6.6576042736243695,
+              "cpu_max": 7.479131886477463,
+              "load1_median": 0.31000000000000005,
+              "load1_max": 0.47,
+              "loadavg_source": "/proc/loadavg",
+              "container_max": {}
+            },
+            "foreign_processes_top": [],
+            "reasons": []
+          }
+        },
+        {
+          "ok": true,
+          "error": "",
+          "concurrency": 1,
+          "messages": 20000,
+          "run_index": 3,
+          "run_id": "24741d62",
+          "elapsed_s": 16.714200528,
+          "count": 20000,
+          "xlen": 20000,
+          "retries": 0,
+          "msgs_per_s": 1196.5872951264141,
+          "p50_ms": 0.7241359999170527,
+          "p99_ms": 2.1639560000039637,
+          "producer_errors": [],
+          "client_kind": "project",
+          "time_wait_before": 1,
+          "time_wait_after": 14116,
+          "aof_current_size": 11130828,
+          "interference": false,
+          "interference_reasons": [],
+          "observation_summary": {
+            "during": {
+              "samples": 5,
+              "cpu_median": 5.539796429167362,
+              "cpu_max": 6.844296419650291,
+              "load1_median": 0.36,
+              "load1_max": 0.49,
+              "loadavg_source": "/proc/loadavg",
+              "container_max": {}
+            },
+            "foreign_processes_top": [],
+            "reasons": []
+          }
+        }
+      ],
+      "discarded": []
+    },
+    {
+      "concurrency": 8,
+      "messages": 20000,
+      "median": {
+        "msgs_per_s": 2557.020194476876,
+        "p50_ms": 1.8644070005393587,
+        "p99_ms": 14.374901000337559,
+        "runs": 3,
+        "each_msgs_per_s": [
+          2572.738443902577,
+          2393.1911087147782,
+          2557.020194476876
+        ],
+        "each_p50_ms": [
+          1.8148179988202173,
+          1.9145280002703657,
+          1.8644070005393587
+        ],
+        "each_p99_ms": [
+          14.084192000154871,
+          15.916479000225081,
+          14.374901000337559
+        ]
+      },
+      "accepted": [
+        {
+          "ok": true,
+          "error": "",
+          "concurrency": 8,
+          "messages": 20000,
+          "run_index": 1,
+          "run_id": "a37485bf",
+          "elapsed_s": 7.773817835,
+          "count": 20000,
+          "xlen": 20000,
+          "retries": 0,
+          "msgs_per_s": 2572.738443902577,
+          "p50_ms": 1.8148179988202173,
+          "p99_ms": 14.084192000154871,
+          "producer_errors": [],
+          "client_kind": "project",
+          "time_wait_before": 1,
+          "time_wait_after": 24731,
+          "aof_current_size": 33027101,
+          "interference": false,
+          "interference_reasons": [],
+          "observation_summary": {
+            "during": {
+              "samples": 2,
+              "cpu_median": 32.941072910382715,
+              "cpu_max": 33.178268815417844,
+              "load1_median": 0.74,
+              "load1_max": 0.74,
+              "loadavg_source": "/proc/loadavg",
+              "container_max": {}
+            },
+            "foreign_processes_top": [],
+            "reasons": []
+          }
+        },
+        {
+          "ok": true,
+          "error": "",
+          "concurrency": 8,
+          "messages": 20000,
+          "run_index": 2,
+          "run_id": "60268b33",
+          "elapsed_s": 8.357042581,
+          "count": 20000,
+          "xlen": 20000,
+          "retries": 0,
+          "msgs_per_s": 2393.1911087147782,
+          "p50_ms": 1.9145280002703657,
+          "p99_ms": 15.916479000225081,
+          "producer_errors": [],
+          "client_kind": "project",
+          "time_wait_before": 1,
+          "time_wait_after": 24674,
+          "aof_current_size": 54924766,
+          "interference": false,
+          "interference_reasons": [],
+          "observation_summary": {
+            "during": {
+              "samples": 3,
+              "cpu_median": 33.988015978695074,
+              "cpu_max": 34.28714859437751,
+              "load1_median": 0.67,
+              "load1_max": 0.67,
+              "loadavg_source": "/proc/loadavg",
+              "container_max": {}
+            },
+            "foreign_processes_top": [],
+            "reasons": []
+          }
+        },
+        {
+          "ok": true,
+          "error": "",
+          "concurrency": 8,
+          "messages": 20000,
+          "run_index": 3,
+          "run_id": "cec49bb7",
+          "elapsed_s": 7.821604242,
+          "count": 20000,
+          "xlen": 20000,
+          "retries": 0,
+          "msgs_per_s": 2557.020194476876,
+          "p50_ms": 1.8644070005393587,
+          "p99_ms": 14.374901000337559,
+          "producer_errors": [],
+          "client_kind": "project",
+          "time_wait_before": 1,
+          "time_wait_after": 24498,
+          "aof_current_size": 15795409,
+          "interference": false,
+          "interference_reasons": [],
+          "observation_summary": {
+            "during": {
+              "samples": 2,
+              "cpu_median": 32.69714501723497,
+              "cpu_max": 33.12709030100334,
+              "load1_median": 0.9,
+              "load1_max": 0.9,
+              "loadavg_source": "/proc/loadavg",
+              "container_max": {}
+            },
+            "foreign_processes_top": [],
+            "reasons": []
+          }
+        }
+      ],
+      "discarded": []
+    },
+    {
+      "concurrency": 32,
+      "messages": 20000,
+      "median": {
+        "msgs_per_s": 2618.7853467286877,
+        "p50_ms": 7.8659959999640705,
+        "p99_ms": 38.10999599954812,
+        "runs": 3,
+        "each_msgs_per_s": [
+          2618.7853467286877,
+          2528.1294248150734,
+          2620.218699593215
+        ],
+        "each_p50_ms": [
+          8.053790001213201,
+          7.8659959999640705,
+          7.833207000658149
+        ],
+        "each_p99_ms": [
+          39.724677000776865,
+          38.10999599954812,
+          37.390086999948835
+        ]
+      },
+      "accepted": [
+        {
+          "ok": true,
+          "error": "",
+          "concurrency": 32,
+          "messages": 20000,
+          "run_index": 1,
+          "run_id": "5849a7a0",
+          "elapsed_s": 7.637128421,
+          "count": 20000,
+          "xlen": 20000,
+          "retries": 0,
+          "msgs_per_s": 2618.7853467286877,
+          "p50_ms": 8.053790001213201,
+          "p99_ms": 39.724677000776865,
+          "producer_errors": [],
+          "client_kind": "project",
+          "time_wait_before": 1,
+          "time_wait_after": 26396,
+          "aof_current_size": 37617861,
+          "interference": false,
+          "interference_reasons": [],
+          "observation_summary": {
+            "during": {
+              "samples": 3,
+              "cpu_median": 62.4312156078039,
+              "cpu_max": 75.6093432633717,
+              "load1_median": 2.4,
+              "load1_max": 2.4,
+              "loadavg_source": "/proc/loadavg",
+              "container_max": {}
+            },
+            "foreign_processes_top": [],
+            "reasons": []
+          }
+        },
+        {
+          "ok": true,
+          "error": "",
+          "concurrency": 32,
+          "messages": 20000,
+          "run_index": 2,
+          "run_id": "37b10359",
+          "elapsed_s": 7.91098739,
+          "count": 20000,
+          "xlen": 20000,
+          "retries": 0,
+          "msgs_per_s": 2528.1294248150734,
+          "p50_ms": 7.8659959999640705,
+          "p99_ms": 38.10999599954812,
+          "producer_errors": [],
+          "client_kind": "project",
+          "time_wait_before": 1,
+          "time_wait_after": 26688,
+          "aof_current_size": 59434329,
+          "interference": false,
+          "interference_reasons": [],
+          "observation_summary": {
+            "during": {
+              "samples": 3,
+              "cpu_median": 57.47913188647746,
+              "cpu_max": 78.54244166384849,
+              "load1_median": 3.43,
+              "load1_max": 4.28,
+              "loadavg_source": "/proc/loadavg",
+              "container_max": {}
+            },
+            "foreign_processes_top": [],
+            "reasons": []
+          }
+        },
+        {
+          "ok": true,
+          "error": "",
+          "concurrency": 32,
+          "messages": 20000,
+          "run_index": 3,
+          "run_id": "29199867",
+          "elapsed_s": 7.63295064,
+          "count": 20000,
+          "xlen": 20000,
+          "retries": 0,
+          "msgs_per_s": 2620.218699593215,
+          "p50_ms": 7.833207000658149,
+          "p99_ms": 37.390086999948835,
+          "producer_errors": [],
+          "client_kind": "project",
+          "time_wait_before": 0,
+          "time_wait_after": 26512,
+          "aof_current_size": 17920751,
+          "interference": false,
+          "interference_reasons": [],
+          "observation_summary": {
+            "during": {
+              "samples": 3,
+              "cpu_median": 58.79313218869812,
+              "cpu_max": 70.91248303934871,
+              "load1_median": 2.95,
+              "load1_max": 3.83,
+              "loadavg_source": "/proc/loadavg",
+              "container_max": {}
+            },
+            "foreign_processes_top": [],
+            "reasons": []
+          }
+        }
+      ],
+      "discarded": []
+    }
+  ]
+}

@@ -66,7 +66,7 @@ class WorkerPipelineContractTests(unittest.TestCase):
         self.assertTrue(acquired)
         self.assertEqual(
             redis.commands[0],
-            ("SET", "job:job-1:lease", "worker-1:1-0", "NX", "PX", "900000"),
+            ("SET", "lease:job:job-1", "worker-1:1-0", "NX", "PX", "900000"),
         )
 
     def test_release_job_lease_checks_token_before_delete(self) -> None:
@@ -86,7 +86,7 @@ class WorkerPipelineContractTests(unittest.TestCase):
         command = redis.commands[0]
         self.assertEqual(command[0], "EVAL")
         self.assertIn("redis.call('GET', KEYS[1]) == ARGV[1]", command[1])
-        self.assertEqual(command[-2:], ("job:job-1:lease", "worker-1:1-0"))
+        self.assertEqual(command[-2:], ("lease:job:job-1", "worker-1:1-0"))
 
     def test_worker_consumer_env_var_sets_consumer_name(self) -> None:
         with patch.dict("os.environ", {"WORKER_CONSUMER": "worker-2"}, clear=True):

@@ -1,0 +1,328 @@
+{
+  "section": "recovery",
+  "tag": "recovery-persist-aof-yes",
+  "appendonly": "yes",
+  "attempt": 1,
+  "summary": {
+    "ok": true,
+    "error": "",
+    "messages": 1000,
+    "min_idle_ms": 1000,
+    "block_ms": 5000,
+    "reclaim_batch_size": 10,
+    "use_lease": false,
+    "lease_ttl_ms": null,
+    "enqueue_s": 0.4306679999863263,
+    "read_s": 0.5811832000035793,
+    "read_count": 1000,
+    "kill_delay_ms": 1.1217,
+    "age_first_delivery_ms_at_crash": 450.614,
+    "age_last_delivery_ms_at_crash": 1.8121,
+    "crash_to_first_claim_ms": 5101.7702,
+    "crash_to_done_ms": 5553.9368,
+    "ack_count": 1000,
+    "pending": 0,
+    "pending_raw": "[0, None, None, None]",
+    "xlen": 1000,
+    "no_loss": true,
+    "crash_deliveries": 1000,
+    "reclaim_deliveries": 1000,
+    "unexpected_new": 0,
+    "extra_deliveries": 1000,
+    "max_deliveries_per_id": 2,
+    "lease_busy": 0,
+    "process_invocations": 0,
+    "unique_processed": 0,
+    "duplicate_processing": 0,
+    "run_id": "9f8bcf94",
+    "interference": false,
+    "interference_reasons": [],
+    "observation_summary": {
+      "during": {
+        "samples": 1,
+        "cpu_median": 9.763234902899708,
+        "cpu_max": 9.763234902899708,
+        "load1_median": 0.06,
+        "load1_max": 0.06,
+        "loadavg_source": "wsl:/proc/loadavg",
+        "container_max": {
+          "newsagent-bench-redis": 0.34,
+          "newsagent-tests-redis": 0.31,
+          "webserver-mysql": 0.43
+        }
+      },
+      "foreign_processes_top": [
+        {
+          "pid": 0,
+          "name": "System Idle Process",
+          "cpu_seconds": 131.516
+        },
+        {
+          "pid": 2256,
+          "name": "dwm.exe",
+          "cpu_seconds": 3.094
+        }
+      ],
+      "reasons": []
+    }
+  },
+  "observation": {
+    "baseline": {
+      "samples": 3,
+      "cpu_median": 10.234026745913818,
+      "cpu_max": 11.876576751406947,
+      "load1_median": 0.04,
+      "load1_max": 0.04,
+      "loadavg_source": "wsl:/proc/loadavg",
+      "container_max": {
+        "newsagent-bench-redis": 0.54,
+        "newsagent-tests-redis": 0.41,
+        "webserver-mysql": 0.48
+      },
+      "raw_samples": [
+        {
+          "t_unix": 1795617503.0710347,
+          "cpu_percent": 7.211155378486056,
+          "loadavg": {
+            "1": 0.04,
+            "5": 0.21,
+            "15": 0.26,
+            "raw": "0.04 0.21 0.26 1/607 98237",
+            "source": "wsl:/proc/loadavg"
+          },
+          "containers": [
+            {
+              "name": "newsagent-bench-redis",
+              "cpu_percent": 0.34,
+              "mem": "4.645MiB / 7.753GiB"
+            },
+            {
+              "name": "newsagent-tests-redis",
+              "cpu_percent": 0.35,
+              "mem": "10.51MiB / 7.753GiB"
+            },
+            {
+              "name": "webserver-mysql",
+              "cpu_percent": 0.46,
+              "mem": "386.9MiB / 7.753GiB"
+            }
+          ]
+        },
+        {
+          "t_unix": 1795617507.257359,
+          "cpu_percent": 10.234026745913818,
+          "loadavg": {
+            "1": 0.04,
+            "5": 0.21,
+            "15": 0.26,
+            "raw": "0.04 0.21 0.26 1/603 98242",
+            "source": "wsl:/proc/loadavg"
+          },
+          "containers": [
+            {
+              "name": "newsagent-bench-redis",
+              "cpu_percent": 0.34,
+              "mem": "4.34MiB / 7.753GiB"
+            },
+            {
+              "name": "newsagent-tests-redis",
+              "cpu_percent": 0.37,
+              "mem": "10.51MiB / 7.753GiB"
+            },
+            {
+              "name": "webserver-mysql",
+              "cpu_percent": 0.44,
+              "mem": "386.9MiB / 7.753GiB"
+            }
+          ]
+        },
+        {
+          "t_unix": 1795617511.2742276,
+          "cpu_percent": 11.876576751406947,
+          "loadavg": {
+            "1": 0.03,
+            "5": 0.21,
+            "15": 0.25,
+            "raw": "0.03 0.21 0.25 1/604 98249",
+            "source": "wsl:/proc/loadavg"
+          },
+          "containers": [
+            {
+              "name": "newsagent-bench-redis",
+              "cpu_percent": 0.54,
+              "mem": "4.328MiB / 7.753GiB"
+            },
+            {
+              "name": "newsagent-tests-redis",
+              "cpu_percent": 0.41,
+              "mem": "10.51MiB / 7.753GiB"
+            },
+            {
+              "name": "webserver-mysql",
+              "cpu_percent": 0.48,
+              "mem": "386.9MiB / 7.753GiB"
+            }
+          ]
+        }
+      ]
+    },
+    "pre": {
+      "samples": 3,
+      "cpu_median": 11.994254249461337,
+      "cpu_max": 13.219284603421462,
+      "load1_median": 0.07,
+      "load1_max": 0.08,
+      "loadavg_source": "wsl:/proc/loadavg",
+      "container_max": {
+        "newsagent-bench-redis": 0.38,
+        "newsagent-tests-redis": 0.39,
+        "webserver-mysql": 0.53
+      },
+      "raw_samples": [
+        {
+          "t_unix": 1795617807.6672359,
+          "cpu_percent": 13.219284603421462,
+          "loadavg": {
+            "1": 0.08,
+            "5": 0.09,
+            "15": 0.18,
+            "raw": "0.08 0.09 0.18 1/598 98596",
+            "source": "wsl:/proc/loadavg"
+          },
+          "containers": [
+            {
+              "name": "newsagent-bench-redis",
+              "cpu_percent": 0.38,
+              "mem": "4.926MiB / 7.753GiB"
+            },
+            {
+              "name": "newsagent-tests-redis",
+              "cpu_percent": 0.39,
+              "mem": "10.51MiB / 7.753GiB"
+            },
+            {
+              "name": "webserver-mysql",
+              "cpu_percent": 0.51,
+              "mem": "386.9MiB / 7.753GiB"
+            }
+          ]
+        },
+        {
+          "t_unix": 1795617810.958639,
+          "cpu_percent": 11.994254249461337,
+          "loadavg": {
+            "1": 0.07,
+            "5": 0.09,
+            "15": 0.18,
+            "raw": "0.07 0.09 0.18 1/594 98599",
+            "source": "wsl:/proc/loadavg"
+          },
+          "containers": [
+            {
+              "name": "newsagent-bench-redis",
+              "cpu_percent": 0.37,
+              "mem": "4.895MiB / 7.753GiB"
+            },
+            {
+              "name": "newsagent-tests-redis",
+              "cpu_percent": 0.37,
+              "mem": "10.26MiB / 7.753GiB"
+            },
+            {
+              "name": "webserver-mysql",
+              "cpu_percent": 0.51,
+              "mem": "386.9MiB / 7.753GiB"
+            }
+          ]
+        },
+        {
+          "t_unix": 1795617815.1318424,
+          "cpu_percent": 11.784638554216867,
+          "loadavg": {
+            "1": 0.07,
+            "5": 0.09,
+            "15": 0.18,
+            "raw": "0.07 0.09 0.18 1/594 98606",
+            "source": "wsl:/proc/loadavg"
+          },
+          "containers": [
+            {
+              "name": "newsagent-bench-redis",
+              "cpu_percent": 0.33,
+              "mem": "4.895MiB / 7.753GiB"
+            },
+            {
+              "name": "newsagent-tests-redis",
+              "cpu_percent": 0.35,
+              "mem": "10.26MiB / 7.753GiB"
+            },
+            {
+              "name": "webserver-mysql",
+              "cpu_percent": 0.53,
+              "mem": "386.9MiB / 7.753GiB"
+            }
+          ]
+        }
+      ]
+    },
+    "during_summary": {
+      "samples": 1,
+      "cpu_median": 9.763234902899708,
+      "cpu_max": 9.763234902899708,
+      "load1_median": 0.06,
+      "load1_max": 0.06,
+      "loadavg_source": "wsl:/proc/loadavg",
+      "container_max": {
+        "newsagent-bench-redis": 0.34,
+        "newsagent-tests-redis": 0.31,
+        "webserver-mysql": 0.43
+      }
+    },
+    "during_samples": [
+      {
+        "t_unix": 1795617820.8345187,
+        "cpu_percent": 9.763234902899708,
+        "loadavg": {
+          "1": 0.06,
+          "5": 0.09,
+          "15": 0.18,
+          "raw": "0.06 0.09 0.18 1/593 98612",
+          "source": "wsl:/proc/loadavg"
+        },
+        "containers": [
+          {
+            "name": "newsagent-bench-redis",
+            "cpu_percent": 0.34,
+            "mem": "5.129MiB / 7.753GiB"
+          },
+          {
+            "name": "newsagent-tests-redis",
+            "cpu_percent": 0.31,
+            "mem": "10.51MiB / 7.753GiB"
+          },
+          {
+            "name": "webserver-mysql",
+            "cpu_percent": 0.43,
+            "mem": "386.9MiB / 7.753GiB"
+          }
+        ]
+      }
+    ],
+    "foreign_processes_top": [
+      {
+        "pid": 0,
+        "name": "System Idle Process",
+        "cpu_seconds": 131.516
+      },
+      {
+        "pid": 2256,
+        "name": "dwm.exe",
+        "cpu_seconds": 3.094
+      }
+    ],
+    "wall_s": 6.640614799995092,
+    "active_workers": 2,
+    "interference": false,
+    "interference_reasons": []
+  }
+}
