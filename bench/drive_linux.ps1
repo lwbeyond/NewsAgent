@@ -7,9 +7,9 @@
 # Windows host CPU is sampled by bench.host_sample because the container's
 # /proc/stat is the Docker Desktop VM.
 $ErrorActionPreference = "Stop"
-$repo = "E:\30-projects\NewsAgent\NewsAgent"
+$repo = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $py = Join-Path $repo ".venv\Scripts\python.exe"
-$lock = "C:\Users\hp\bench-run\lock"
+$lock = Join-Path $repo "bench\results\.bench-lock"
 $sample = Join-Path $repo "bench\results\raw\linux-loopback-windows-host.jsonl"
 $envFile = Join-Path $repo "bench\results\linux-loopback-env.txt"
 $acquired = $false

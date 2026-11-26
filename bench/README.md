@@ -29,9 +29,9 @@ docker run -d --name newsagent-bench-redis -p 6390:6379 redis:7-alpine redis-ser
 本机若还有别的压测，跑负载前要先拿到锁，测完立刻放开。一次持锁跑完一个阶段（一整张并发表），目标短于 25 分钟。默认 `BENCH_EXTRA_ATTEMPTS=2`；这次矩阵用的是 `1`。
 
 ```powershell
-New-Item -ItemType Directory C:\Users\hp\bench-run\lock
+New-Item -ItemType Directory (Join-Path (Get-Location) "bench\results\.bench-lock")
 # ...测量...
-Remove-Item C:\Users\hp\bench-run\lock
+Remove-Item (Join-Path (Get-Location) "bench\results\.bench-lock")
 powershell -NoProfile -ExecutionPolicy Bypass -File bench\drive_matrix.ps1 -Phase project-aof-yes
 powershell -NoProfile -ExecutionPolicy Bypass -File bench\drive_linux.ps1
 ```

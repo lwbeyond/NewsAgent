@@ -14,9 +14,9 @@ param(
 # One lock hold, one matrix. Project-client enqueue stays at 1200 messages
 # and concurrency 1,2. 2000 messages on that client hit WinError 10048.
 $ErrorActionPreference = "Stop"
-$repo = "E:\30-projects\NewsAgent\NewsAgent"
+$repo = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $py = Join-Path $repo ".venv\Scripts\python.exe"
-$lock = "C:\Users\hp\bench-run\lock"
+$lock = Join-Path $repo "bench\results\.bench-lock"
 $acquired = $false
 $deadline = (Get-Date).AddMinutes(90)
 try {
